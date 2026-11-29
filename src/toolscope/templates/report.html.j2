@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolScope Report</title>
+<style>
+:root {
+  --bg: #fbfbf9; --fg: #1d1d1b; --muted: #6b6b66; --line: #e4e3dd; --card: #ffffff;
+  --accent: #2f6fdf; --bad: #c2412d; --good: #2c8a4b; --warn: #b7791f; --chip: #f1f0ea;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --fg: #ecebe6; --muted: #a09f98; --line: #2e2e2b; --card: #1c1c1a;
+    --accent: #78a6f5; --bad: #f0806a; --good: #6cc98a; --warn: #e3b25a; --chip: #262624;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --fg: #ecebe6; --muted: #a09f98; --line: #2e2e2b; --card: #1c1c1a;
+  --accent: #78a6f5; --bad: #f0806a; --good: #6cc98a; --warn: #e3b25a; --chip: #262624;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 40px 0 10px; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.card .v { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+.badge.fail { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
+.badge.pass { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+td.num, th.num { text-align: right; }
+tr:last-child td { border-bottom: 0; }
+code { font-family: var(--mono); font-size: 12.5px; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+.regressed { color: var(--bad); font-weight: 600; } .improved { color: var(--good); font-weight: 600; }
+.underpowered { color: var(--muted); } .flag { color: var(--warn); }
+.chart { width: 100%; height: auto; max-width: 720px; display: block; }
+.chart .grid { stroke: var(--line); } .chart .tick { fill: var(--muted); font-size: 11px; }
+.chart .axis { fill: var(--muted); font-size: 12px; }
+.chart .pt { fill: var(--muted); opacity: .45; } .chart .pt.hi { fill: var(--bad); opacity: .9; }
+.chart .bar { fill: var(--accent); }
+.note { color: var(--muted); font-size: 13.5px; max-width: 760px; }
+.warn { border-left: 3px solid var(--warn); padding: 8px 12px; background: var(--card); border-radius: 6px; }
+.desc { white-space: normal; max-width: 520px; }
+footer { margin-top: 48px; color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+<h1>ToolScope report</h1>
+<p class="sub">{{ meta.title if meta and meta.title else "Tool-selection diff" }}{% if meta and meta.generated_at %} · {{ meta.generated_at }}{% endif %}</p>
+
+{% if diff %}
+<div class="cards">
+  <div class="card"><div class="k">Gate</div><div class="v">{% if diff.passed %}<span class="badge pass">passed</span>{% else %}<span class="badge fail">{{ diff.tools | selectattr("status", "equalto", "regressed") | list | length }} regressed</span>{% endif %}</div></div>
+  <div class="card"><div class="k">Overall accuracy</div><div class="v">{{ diff.overall.base_acc | pct }} → {{ diff.overall.new_acc | pct }}</div></div>
+  <div class="card"><div class="k">Paired tasks</div><div class="v">{{ diff.overall.n_tasks }}</div></div>
+  <div class="card"><div class="k">Tools added</div><div class="v">{{ diff.added | length }}</div></div>
+  <div class="card"><div class="k">Description tokens</div><div class="v">{{ diff.tokens.new_description_tokens }}</div></div>
+</div>
+<p class="note">Model <code>{{ diff.new_model }}</code>, k={{ diff.k }} samples per task with the tool order shuffled per sample. A tool regresses when its accuracy drops by ≥ {{ (diff.gate.min_drop*100)|round|int }} points <em>and</em> the exact McNemar test on paired task outcomes is significant at α={{ diff.gate.alpha }} after {{ diff.gate.correction }} correction across tools. Overall Δ {{ diff.overall.delta | pts }} pts (95% CI {{ diff.overall.ci[0] | pts }} to {{ diff.overall.ci[1] | pts }}).</p>
+{% if diff.new_model.startswith("mock:") %}<p class="warn">Produced with the offline <code>mock:lexical</code> simulator. It exercises the pipeline; it is not evidence about real models.</p>{% endif %}
+
+<h2>Per-tool results</h2>
+<div class="scroll"><table>
+<thead><tr><th>status</th><th>tool</th><th class="num">tasks</th><th class="num">before</th><th class="num">after</th><th class="num">Δ pts</th><th>95% CI</th><th class="num">flips −/+</th><th class="num">p</th><th class="num">p adj</th><th class="num">pass^k after</th><th>picked instead</th></tr></thead>
+<tbody>
+{% for t in diff.tools %}
+<tr><td class="{{ t.status }}">{{ t.status }}</td><td><code>{{ t.tool }}</code></td><td class="num">{{ t.n_tasks }}</td><td class="num">{{ t.base_acc | pct }}</td><td class="num">{{ t.new_acc | pct }}</td><td class="num">{{ t.delta | pts }}</td><td>{{ t.ci_low | pts }} … {{ t.ci_high | pts }}</td><td class="num">{{ t.losses }}/{{ t.gains }}</td><td class="num">{{ t.p_value | p }}</td><td class="num">{{ t.p_adj | p }}</td><td class="num">{{ t.new_pass_k | pct }}</td>
+<td>{% for c in t.confusions[:2] %}<code>{{ c[0] }}</code> ×{{ c[1] }}{% if c[0] in t.flagged_pairs %} <span class="flag" title="flagged by collide">⚠</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+{% endfor %}
+</tbody></table></div>
+
+<h2>Position sensitivity</h2>
+<p class="note">Accuracy by where the correct tool sat in the shuffled list. {{ diff.position.order_disagreement | pct }} of tasks gave different answers across samples that differed only in tool order; spread between thirds {{ diff.position.spread | pts }} pts.</p>
+{{ charts.position | safe }}
+{% endif %}
+
+{% if analysis %}
+<h2>Does description similarity predict confusion?</h2>
+<p class="note">Each point is an ordered pair of tools (target → other). Spearman ρ = {{ "%.3f" | format(analysis.pairs.spearman_rho) }}, AUC for ≥10% confusion = {{ "%.3f" | format(analysis.pairs.auc_confused) }} over {{ analysis.pairs.n }} pairs ({{ analysis.embedder }} embeddings). Red: pairs where the other tool took ≥10% of the target's samples.</p>
+{{ charts.pairs | safe }}
+{% if charts.drops %}
+<h2>Similarity to the new server vs accuracy drop</h2>
+<p class="note">One point per pre-existing tool. Spearman ρ = {{ "%.3f" | format(analysis.diff.spearman_rho) }}; red points regressed.</p>
+{{ charts.drops | safe }}
+{% endif %}
+{% endif %}
+
+{% if fix %}
+<h2>Fixer</h2>
+<p class="note">Rewrites are chosen on a dev half of the affected tasks and accepted only if the target improves on the held-out half and no neighbouring tool regresses. Rewriter: <code>{{ fix.rewriter }}</code>. Accepted token overhead: +{{ fix.token_overhead }} tokens per request.</p>
+<div class="scroll"><table>
+<thead><tr><th>tool</th><th>result</th><th class="num">holdout before</th><th class="num">after</th><th class="num">+tokens</th><th>new description</th></tr></thead>
+<tbody>
+{% for f in fix.fixes %}
+<tr><td><code>{{ f.tool }}</code></td><td class="{{ 'improved' if f.accepted else 'regressed' }}">{{ "accepted" if f.accepted else "rejected" }}</td><td class="num">{{ f.holdout_before | pct }}</td><td class="num">{{ f.holdout_after | pct }}</td><td class="num">{{ f.token_delta }}</td><td class="desc">{{ f.chosen or f.reason }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+
+{% if collide %}
+<h2>Collision check (at-risk pairs)</h2>
+<p class="note">Cross-server pairs whose descriptions are near-duplicates ({{ collide.embedder }}, threshold {{ collide.threshold }}).</p>
+<div class="scroll"><table>
+<thead><tr><th>tool</th><th>tool</th><th class="num">similarity</th></tr></thead>
+<tbody>
+{% for p in collide.at_risk[:25] %}<tr><td><code>{{ p.a }}</code></td><td><code>{{ p.b }}</code></td><td class="num">{{ "%.2f" | format(p.similarity) }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endif %}
+
+{% if lint %}
+<h2>Description lint</h2>
+<p class="note">Mean rubric score {{ lint.summary.mean_score }}/100; {{ lint.summary.with_any_smell | pct }} of descriptions have at least one smell. Lowest-scoring:</p>
+<div class="scroll"><table>
+<thead><tr><th>tool</th><th class="num">score</th><th>smells</th></tr></thead>
+<tbody>
+{% for r in lint.results[:15] %}<tr><td><code>{{ r.tool_id }}</code></td><td class="num">{{ r.score }}</td><td class="desc">{{ r.smells | join("; ") }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endif %}
+
+<footer>Generated by ToolScope. Automated selection evals measure single-turn tool choice only; they are a regression signal, not a guarantee of agent behaviour.</footer>
+</main>
+</body>
+</html>

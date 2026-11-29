@@ -1,0 +1,20 @@
+# The demo pull request: the same catalog plus a Linear server.
+# Paths are relative to this file.
+servers:
+  github:
+    fixture: ../../catalogs/github.json
+  filesystem:
+    fixture: ../../catalogs/filesystem.json
+  slack:
+    fixture: ../../catalogs/slack.json
+  notion:
+    fixture: ../../catalogs/notion.json
+  linear:
+    fixture: ../../catalogs/linear.json
+
+tasks: [../../tasks]
+lockfile: pr.lock.json
+overrides: pr.overrides.yaml
+models: [mock:lexical]
+k: 5
+cache: ../../.toolscope/cache.sqlite

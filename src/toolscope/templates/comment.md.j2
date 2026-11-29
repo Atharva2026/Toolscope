@@ -1,0 +1,59 @@
+<!-- toolscope-report -->
+## 🔬 ToolScope — tool-selection diff
+
+{% if diff.incomplete_reason %}
+⚠️ **Gate failed: incomplete data.** {{ diff.incomplete_reason }}
+{% elif diff.passed %}
+✅ **No tool regressed.**
+{% else %}
+❌ **{{ diff.tools | selectattr("status", "equalto", "regressed") | list | length }} tool(s) regressed** — the model now picks the wrong tool for tasks that used to work.
+{% endif %}
+
+Model `{{ diff.new_model }}` · k={{ diff.k }} samples/task, tool order shuffled per sample · gate: drop ≥ {{ (diff.gate.min_drop * 100) | round | int }} pts and exact McNemar p < {{ diff.gate.alpha }} ({{ diff.gate.correction }}-adjusted across tools)
+
+{% if diff.added or diff.removed %}
+**Catalog change:** {% if diff.added %}+{{ diff.added | length }} tools ({{ diff.added[:6] | map("short") | join(", ") }}{% if diff.added | length > 6 %}, …{% endif %}){% endif %}{% if diff.removed %} · −{{ diff.removed | length }} tools{% endif %}
+
+{% endif %}
+**Overall:** {{ diff.overall.base_acc | pct }} → {{ diff.overall.new_acc | pct }} ({{ diff.overall.delta | pts }} pts, 95% CI {{ diff.overall.ci[0] | pts }} to {{ diff.overall.ci[1] | pts }}) on {{ diff.overall.n_tasks }} paired tasks. Overall numbers hide local damage — see per tool:
+
+{% set shown = diff.tools | selectattr("status", "in", ["regressed", "improved"]) | list %}
+{% if shown %}
+| | tool | tasks | before | after | Δ pts (95% CI) | p (adj) | picked instead |
+|---|---|---:|---:|---:|---|---:|---|
+{% for t in shown[:max_rows] %}
+| {{ "❌" if t.status == "regressed" else "✅" }} | `{{ t.tool }}` | {{ t.n_tasks }} | {{ t.base_acc | pct }} | {{ t.new_acc | pct }} | {{ t.delta | pts }} ({{ t.ci_low | pts }}, {{ t.ci_high | pts }}) | {{ t.p_adj | p }} | {% for c in t.confusions[:2] %}`{{ c[0] }}` ×{{ c[1] }}{% if c[0] in t.flagged_pairs %} ⚠️ *flagged by collide*{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} |
+{% endfor %}
+{% endif %}
+{% for t in diff.tools if t.status == "regressed" %}
+> **`{{ t.tool | short }}` dropped {{ (-t.delta * 100) | round | int }} points (p {{ "<" if t.p_adj < 0.05 else "=" }} {{ 0.05 if t.p_adj < 0.05 else (t.p_adj | p) }})**{% if t.top_confusion %}, confused with `{{ t.top_confusion | short }}`{% endif %}{% if t.flagged_pairs %} — and the collision check had flagged that pair{% endif %}.
+{% endfor %}
+
+{% set watch = diff.tools | selectattr("status", "equalto", "ok") | selectattr("delta", "le", -diff.gate.min_drop) | list %}
+{% if watch %}
+<details><summary>{{ watch | length }} tool(s) dropped ≥ {{ (diff.gate.min_drop * 100) | round | int }} pts but are not statistically significant (watch list)</summary>
+
+| tool | tasks | before | after | Δ pts | p (adj) |
+|---|---:|---:|---:|---:|---:|
+{% for t in watch[:max_rows] %}
+| `{{ t.tool }}` | {{ t.n_tasks }} | {{ t.base_acc | pct }} | {{ t.new_acc | pct }} | {{ t.delta | pts }} | {{ t.p_adj | p }} |
+{% endfor %}
+</details>
+{% endif %}
+
+{% if fix %}
+### 🛠️ Fixer
+{% for f in fix.fixes %}
+- `{{ f.tool }}`: {% if f.accepted %}✅ rewrite accepted — holdout {{ f.holdout_before | pct }} → {{ f.holdout_after | pct }}, +{{ f.token_delta }} tokens{% else %}⛔ {{ f.reason }}{% endif %}
+
+{% endfor %}
+{% endif %}
+Position sensitivity: accuracy by position of the right tool in the list {% for k, v in diff.position.accuracy_by_position.items() %}{{ v | pct }}{% if not loop.last %} / {% endif %}{% endfor %} (first / middle / last third); {{ diff.position.order_disagreement | pct }} of tasks changed answer when only the tool order changed.
+{% if report_url %}
+
+📊 [Full HTML report]({{ report_url }})
+{% endif %}
+{% if diff.new_model.startswith("mock:") %}
+
+> ⚠️ `mock:lexical` is an offline simulator for testing the pipeline; its numbers are not findings about real models.
+{% endif %}

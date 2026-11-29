@@ -1,0 +1,38 @@
+# ToolScope configuration — the catalog your agent sees, and how to test it.
+#
+# Each server is one of:
+#   command: [npx, -y, @modelcontextprotocol/server-github]   # stdio MCP server
+#   url: https://mcp.example.com/mcp                          # streamable HTTP MCP server
+#   fixture: catalogs/github.json                             # saved tools/list output, replayed
+servers:
+  github:
+    fixture: catalogs/github.json
+  filesystem:
+    fixture: catalogs/filesystem.json
+  slack:
+    fixture: catalogs/slack.json
+  notion:
+    fixture: catalogs/notion.json
+
+tasks: [tasks]
+lockfile: toolscope.lock.json
+overrides: toolscope.overrides.yaml   # description fixes accepted by `toolscope fix`
+
+# Models under test. One small and one large: interference is usually larger on small models.
+#   groq:llama-3.1-8b-instant, groq:llama-3.3-70b-versatile   (needs GROQ_API_KEY)
+#   ollama:llama3.1:8b                                         (local)
+#   mock:lexical                                               (offline simulator, for CI plumbing only)
+models: [mock:lexical]
+k: 5
+seed: 0
+
+embedder: auto            # sentence-transformers if installed, else tfidf
+collide_threshold: null   # null = the embedder's default
+
+gate:
+  alpha: 0.05             # significance level after correction
+  min_drop: 0.10          # ignore drops smaller than 10 points, however significant
+  correction: bh          # bh (false discovery rate) | holm | none
+  min_tasks: 5            # tools with fewer paired tasks are reported as underpowered
+
+cache: .toolscope/cache.sqlite

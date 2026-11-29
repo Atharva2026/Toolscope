@@ -1,0 +1,13 @@
+- id: toolscope-lint
+  name: toolscope lint (MCP tool descriptions)
+  description: Score tool descriptions in the lockfile against the ToolScope rubric.
+  entry: toolscope lint --min-score 40
+  language: python
+  pass_filenames: false
+  files: (toolscope\.lock\.json|toolscope\.yaml)$
+- id: toolscope-lockfile
+  name: toolscope lockfile is current
+  entry: toolscope snapshot --check
+  language: python
+  pass_filenames: false
+  files: (toolscope\.yaml|catalogs/.*\.json)$

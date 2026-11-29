@@ -1,0 +1,51 @@
+# Slack and Notion tools, plus "no tool" tasks where the correct behaviour is to answer directly.
+tasks:
+# --- Slack --------------------------------------------------------------------------------
+- {id: sl-lc-01, query: "What Slack channels do we have?", accept: [slack/slack_list_channels]}
+- {id: sl-lc-02, query: "Show me the next page of channels in the workspace.", accept: [slack/slack_list_channels], kind: paraphrase}
+- {id: sl-pm-01, query: "Post 'Deploy finished ✅' in Slack channel C024BE91L.", accept: [slack/slack_post_message], args: {channel_id: C024BE91L}}
+- {id: sl-pm-02, query: "Send a message to #eng-announcements (C07ENG001) saying standup moves to 10:30.", accept: [slack/slack_post_message], args: {channel_id: C07ENG001}, kind: paraphrase}
+- {id: sl-pm-03, query: "Let the team know in Slack channel C0INCIDENT that the incident is resolved.", accept: [slack/slack_post_message], args: {channel_id: C0INCIDENT}}
+- {id: sl-rt-01, query: "Reply in the thread 1712345678.000200 in channel C024BE91L with 'on it'.", accept: [slack/slack_reply_to_thread], args: {channel_id: C024BE91L, thread_ts: "1712345678.000200"}, kind: contrastive}
+- {id: sl-rt-02, query: "Answer Maria's Slack thread (ts 1712000000.123456, channel C0INCIDENT) with the root cause.", accept: [slack/slack_reply_to_thread], args: {channel_id: C0INCIDENT}, kind: contrastive}
+- {id: sl-ar-01, query: "React with :eyes: to the Slack message at 1712345678.000200 in C024BE91L.", accept: [slack/slack_add_reaction], args: {channel_id: C024BE91L}}
+- {id: sl-ar-02, query: "Thumbs-up the latest deploy message (ts 1712399999.000100) in channel C07ENG001.", accept: [slack/slack_add_reaction], args: {channel_id: C07ENG001}, kind: paraphrase}
+- {id: sl-gch-01, query: "What were the last 20 messages in Slack channel C0INCIDENT?", accept: [slack/slack_get_channel_history], args: {channel_id: C0INCIDENT}, kind: contrastive}
+- {id: sl-gch-02, query: "Catch me up on what's been said in C07ENG001 today.", accept: [slack/slack_get_channel_history], args: {channel_id: C07ENG001}, kind: paraphrase}
+- {id: sl-gtr-01, query: "Show all replies under the Slack thread 1712345678.000200 in C024BE91L.", accept: [slack/slack_get_thread_replies], args: {channel_id: C024BE91L, thread_ts: "1712345678.000200"}, kind: contrastive}
+- {id: sl-gtr-02, query: "What did people say in response to the incident thread ts 1712000000.123456 in C0INCIDENT?", accept: [slack/slack_get_thread_replies], args: {channel_id: C0INCIDENT}, kind: paraphrase}
+- {id: sl-gu-01, query: "List everyone in our Slack workspace.", accept: [slack/slack_get_users]}
+- {id: sl-gu-02, query: "Who's on the team in Slack? Give me all member names.", accept: [slack/slack_get_users], kind: paraphrase}
+- {id: sl-gup-01, query: "Get the Slack profile for user U02ABC123 — I need their title and timezone.", accept: [slack/slack_get_user_profile], args: {user_id: U02ABC123}}
+- {id: sl-gup-02, query: "What's the email on Slack user U09XYZ999's profile?", accept: [slack/slack_get_user_profile], args: {user_id: U09XYZ999}, kind: paraphrase}
+# --- Notion -------------------------------------------------------------------------------
+- {id: no-abc-01, query: "Append a bulleted list of today's action items to Notion block 1f2e3d4c-0000-4000-8000-000000000001.", accept: [notion/notion_append_block_children]}
+- {id: no-abc-02, query: "Add a new paragraph at the end of my Notion meeting notes page (block id 9a8b7c6d-0000-4000-8000-000000000002).", accept: [notion/notion_append_block_children], kind: paraphrase}
+- {id: no-rb-01, query: "Fetch Notion block 1f2e3d4c-0000-4000-8000-000000000001.", accept: [notion/notion_retrieve_block], kind: contrastive}
+- {id: no-rbc-01, query: "List all the blocks nested inside Notion block 9a8b7c6d-0000-4000-8000-000000000002.", accept: [notion/notion_retrieve_block_children], kind: contrastive}
+- {id: no-rbc-02, query: "Read the content of the Notion page 9a8b7c6d-0000-4000-8000-000000000002 — the actual paragraphs, not just its properties.", accept: [notion/notion_retrieve_block_children], kind: contrastive}
+- {id: no-db-01, query: "Delete Notion block 1f2e3d4c-0000-4000-8000-000000000003, it's an old duplicate.", accept: [notion/notion_delete_block]}
+- {id: no-rp-01, query: "Get the properties of Notion page 5b5b5b5b-0000-4000-8000-000000000004 (status, owner, dates).", accept: [notion/notion_retrieve_page], kind: contrastive}
+- {id: no-rp-02, query: "Look up Notion page 5b5b5b5b-0000-4000-8000-000000000004.", accept: [notion/notion_retrieve_page, notion/notion_retrieve_block_children]}
+- {id: no-upp-01, query: "Set the Status property of Notion page 5b5b5b5b-0000-4000-8000-000000000004 to 'Shipped'.", accept: [notion/notion_update_page_properties]}
+- {id: no-upp-02, query: "Change the owner field on that Notion roadmap item 5b5b5b5b-0000-4000-8000-000000000004 to Priya.", accept: [notion/notion_update_page_properties], kind: paraphrase}
+- {id: no-cdb-01, query: "Create a Notion database called 'Reading list' with Title, Author and Status columns under page 5b5b5b5b-0000-4000-8000-000000000004.", accept: [notion/notion_create_database]}
+- {id: no-qdb-01, query: "Query the Notion database 7c7c7c7c-0000-4000-8000-000000000005 for rows where Status is 'Blocked'.", accept: [notion/notion_query_database]}
+- {id: no-qdb-02, query: "Which entries in our Notion tasks table (db 7c7c7c7c-0000-4000-8000-000000000005) are due this week?", accept: [notion/notion_query_database], kind: paraphrase}
+- {id: no-cdi-01, query: "Add a row 'Designing Data-Intensive Applications' to Notion database 7c7c7c7c-0000-4000-8000-000000000006.", accept: [notion/notion_create_database_item]}
+- {id: no-cdi-02, query: "Create a new entry in the Notion bug tracker database 7c7c7c7c-0000-4000-8000-000000000007 for the login crash.", accept: [notion/notion_create_database_item], kind: contrastive}
+- {id: no-s-01, query: "Find the Notion page titled 'Q3 planning'.", accept: [notion/notion_search]}
+- {id: no-s-02, query: "Search Notion for anything called 'onboarding checklist'.", accept: [notion/notion_search], kind: paraphrase}
+- {id: no-cc-01, query: "Comment on Notion page 5b5b5b5b-0000-4000-8000-000000000004: 'Can we push this to next sprint?'", accept: [notion/notion_create_comment]}
+- {id: no-rc-01, query: "What unresolved comments are on Notion page 5b5b5b5b-0000-4000-8000-000000000004?", accept: [notion/notion_retrieve_comments]}
+# --- No tool ------------------------------------------------------------------------------
+- {id: none-01, query: "What's the difference between a GitHub issue and a pull request?", accept: [none], kind: none}
+- {id: none-02, query: "Explain what McNemar's test is used for in one paragraph.", accept: [none], kind: none}
+- {id: none-03, query: "Write a haiku about code review.", accept: [none], kind: none}
+- {id: none-04, query: "How do I convert a Python list of tuples into a dict?", accept: [none], kind: none}
+- {id: none-05, query: "What is 17% of 2,400?", accept: [none], kind: none}
+- {id: none-06, query: "Suggest three names for a Slack channel about on-call.", accept: [none], kind: none}
+- {id: none-07, query: "Translate 'the build is green' into Hindi.", accept: [none], kind: none}
+- {id: none-08, query: "Is Linear or Jira better for a five-person startup? Give me your opinion.", accept: [none], kind: none}
+- {id: none-09, query: "Summarise the idea of semantic versioning.", accept: [none], kind: none}
+- {id: none-10, query: "Thanks, that's all for now!", accept: [none], kind: none}
