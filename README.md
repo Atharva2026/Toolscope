@@ -170,7 +170,7 @@ and the GitHub issue tools have 8–22 each because they are the predicted colli
 
 ## Results
 
-> **Status: harness complete, real-model numbers not yet collected.** The repo ships with the
+> **Status: harness complete, real-model runs in progress; no finding yet.** The repo ships with the
 > offline simulator so CI and tests run without keys. The deliverable "statistically tested
 > interference result across real MCP catalogs" comes from running `scripts/demo.sh
 > groq:llama-3.1-8b-instant` and `groq:llama-3.3-70b-versatile`, then committing `FINDING.md` and

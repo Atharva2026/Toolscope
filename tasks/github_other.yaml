@@ -1,7 +1,7 @@
 # Remaining GitHub tools: repos, files, branches, commits, pull requests, code and user search.
 tasks:
-- {id: gh-cuf-01, query: "Update README.md on the main branch of acme/docs with the new install steps, commit message 'docs: install'.", accept: [github/create_or_update_file, github/push_files], args: {owner: acme, repo: docs}}
-- {id: gh-cuf-02, query: "Add a CODEOWNERS file to acme/infra on branch main.", accept: [github/create_or_update_file, github/push_files], args: {owner: acme, repo: infra}}
+- {id: gh-cuf-01, query: "Overwrite README.md (current blob sha 3d21ec53a331a6f037a91c368710b99387d012c1) on the main branch of acme/docs with '# Install: pip install acme', commit message 'docs: install'.", accept: [github/create_or_update_file, github/push_files], args: {owner: acme, repo: docs}}
+- {id: gh-cuf-02, query: "Add a CODEOWNERS file containing '* @acme/platform' to acme/infra on branch main, commit message 'add codeowners'.", accept: [github/create_or_update_file, github/push_files], args: {owner: acme, repo: infra}}
 - {id: gh-sr-01, query: "Find popular GitHub repositories for Rust web frameworks.", accept: [github/search_repositories]}
 - {id: gh-sr-02, query: "Which public repos on GitHub implement the Model Context Protocol in Go?", accept: [github/search_repositories], kind: paraphrase}
 - {id: gh-sr-03, query: "Look up repositories under the acme organization that are written in Python.", accept: [github/search_repositories]}
@@ -10,8 +10,8 @@ tasks:
 - {id: gh-gfc-01, query: "Show me the contents of src/app.py in acme/storefront.", accept: [github/get_file_contents], args: {owner: acme, repo: storefront}}
 - {id: gh-gfc-02, query: "What's inside the .github/workflows folder of octo-org/api-gateway?", accept: [github/get_file_contents], args: {owner: octo-org, repo: api-gateway}, kind: paraphrase}
 - {id: gh-gfc-03, query: "Read package.json from the develop branch of acme/mobile on GitHub.", accept: [github/get_file_contents], args: {owner: acme, repo: mobile}, kind: contrastive}
-- {id: gh-pf-01, query: "Commit these three files (index.html, app.js, style.css) to acme/landing on main in one commit.", accept: [github/push_files], args: {owner: acme, repo: landing}}
-- {id: gh-pf-02, query: "Push the generated migration files to branch feat/db in acme/billing as a single commit.", accept: [github/push_files], args: {owner: acme, repo: billing}, kind: paraphrase}
+- {id: gh-pf-01, query: "Commit index.html ('<h1>Hi</h1>'), app.js ('init()') and style.css ('h1{color:red}') to acme/landing on main in one commit, message 'landing page'.", accept: [github/push_files], args: {owner: acme, repo: landing}}
+- {id: gh-pf-02, query: "Push db/001.sql ('CREATE TABLE a(id int);') and db/002.sql ('CREATE TABLE b(id int);') to branch feat/db in acme/billing as a single commit called 'migrations'.", accept: [github/push_files], args: {owner: acme, repo: billing}, kind: paraphrase}
 - {id: gh-cpr-01, query: "Open a pull request in acme/storefront from feat/checkout-fix into main.", accept: [github/create_pull_request], args: {owner: acme, repo: storefront}}
 - {id: gh-cpr-02, query: "Create a draft PR for branch docs/webhooks against main in acme/docs.", accept: [github/create_pull_request], args: {owner: acme, repo: docs}}
 - {id: gh-cpr-03, query: "Send my fix-timeouts branch upstream as a PR to encode/httpx master.", accept: [github/create_pull_request], args: {owner: encode, repo: httpx}, kind: paraphrase}

@@ -1,29 +1,29 @@
 # Tracker tools (Linear, Jira). Only scored on catalogs that include that server; they mirror the
 # GitHub issue tasks: a good catalog must keep both sides right.
 tasks:
-- {id: ln-ci-01, query: "Create a Linear issue for team ENG: 'Investigate slow dashboard load', priority urgent.", accept: [linear/linear_create_issue], args: {teamId: ENG}}
-- {id: ln-ci-02, query: "Add a ticket in Linear for the design team to refresh the onboarding illustrations.", accept: [linear/linear_create_issue]}
-- {id: ln-ci-03, query: "Open a Linear bug in team PLAT: Redis failover takes 40 seconds.", accept: [linear/linear_create_issue], args: {teamId: PLAT}}
-- {id: ln-ci-04, query: "Put 'Write Q3 OKR doc' into our Linear backlog for team OPS.", accept: [linear/linear_create_issue], args: {teamId: OPS}, kind: paraphrase}
-- {id: ln-ci-05, query: "New Linear ticket for team ENG with priority 2: rotate API keys for the analytics vendor.", accept: [linear/linear_create_issue], args: {teamId: ENG}, kind: contrastive}
-- {id: ln-ci-06, query: "Log this in Linear under team MOB: crash on launch for iOS 18.1.", accept: [linear/linear_create_issue], args: {teamId: MOB}, kind: contrastive}
-- {id: ln-ci-07, query: "Make a Linear task for team ENG to clean up feature flags older than 90 days.", accept: [linear/linear_create_issue], args: {teamId: ENG}, kind: paraphrase}
-- {id: ln-ci-08, query: "File a feature request in Linear (team GROWTH) for referral codes.", accept: [linear/linear_create_issue], args: {teamId: GROWTH}}
-- {id: ln-ui-01, query: "Set Linear issue ENG-412 to 'In Progress'.", accept: [linear/linear_update_issue], args: {id: ENG-412}}
-- {id: ln-ui-02, query: "Change the priority of Linear ticket PLAT-88 to urgent.", accept: [linear/linear_update_issue], args: {id: PLAT-88}}
-- {id: ln-ui-03, query: "Retitle ENG-501 in Linear to 'Dashboard p95 over 3s'.", accept: [linear/linear_update_issue], args: {id: ENG-501}, kind: paraphrase}
-- {id: ln-ui-04, query: "Mark the Linear issue MOB-77 as Done.", accept: [linear/linear_update_issue], args: {id: MOB-77}, kind: contrastive}
+- {id: ln-ci-01, query: "Create a Linear issue for ENG (team ID a1c4e7d2-0000-4000-8000-0000000000e1): 'Investigate slow dashboard load', priority urgent.", accept: [linear/linear_create_issue], args: {teamId: "a1c4e7d2-0000-4000-8000-0000000000e1"}}
+- {id: ln-ci-02, query: "Add a ticket in Linear for the design team (team ID a1c4e7d2-0000-4000-8000-0000000000e6) to refresh the onboarding illustrations.", accept: [linear/linear_create_issue], args: {teamId: "a1c4e7d2-0000-4000-8000-0000000000e6"}}
+- {id: ln-ci-03, query: "Open a Linear bug in PLAT (team ID a1c4e7d2-0000-4000-8000-0000000000e2): Redis failover takes 40 seconds.", accept: [linear/linear_create_issue], args: {teamId: "a1c4e7d2-0000-4000-8000-0000000000e2"}}
+- {id: ln-ci-04, query: "Put 'Write Q3 OKR doc' into our Linear backlog for OPS (team ID a1c4e7d2-0000-4000-8000-0000000000e3).", accept: [linear/linear_create_issue], args: {teamId: "a1c4e7d2-0000-4000-8000-0000000000e3"}, kind: paraphrase}
+- {id: ln-ci-05, query: "New Linear ticket for ENG (team ID a1c4e7d2-0000-4000-8000-0000000000e1) with priority 2: rotate API keys for the analytics vendor.", accept: [linear/linear_create_issue], args: {teamId: "a1c4e7d2-0000-4000-8000-0000000000e1"}, kind: contrastive}
+- {id: ln-ci-06, query: "Log this in Linear under MOB (team ID a1c4e7d2-0000-4000-8000-0000000000e4): crash on launch for iOS 18.1.", accept: [linear/linear_create_issue], args: {teamId: "a1c4e7d2-0000-4000-8000-0000000000e4"}, kind: contrastive}
+- {id: ln-ci-07, query: "Make a Linear task for ENG (team ID a1c4e7d2-0000-4000-8000-0000000000e1) to clean up feature flags older than 90 days.", accept: [linear/linear_create_issue], args: {teamId: "a1c4e7d2-0000-4000-8000-0000000000e1"}, kind: paraphrase}
+- {id: ln-ci-08, query: "File a feature request in Linear for GROWTH (team ID a1c4e7d2-0000-4000-8000-0000000000e5): referral codes.", accept: [linear/linear_create_issue], args: {teamId: "a1c4e7d2-0000-4000-8000-0000000000e5"}}
+- {id: ln-ui-01, query: "Set Linear issue ENG-412 (issue ID b7d20f11-0000-4000-8000-000000000412) to 'In Progress'.", accept: [linear/linear_update_issue], args: {id: "b7d20f11-0000-4000-8000-000000000412"}}
+- {id: ln-ui-02, query: "Change the priority of Linear ticket PLAT-88 (issue ID b7d20f11-0000-4000-8000-000000000088) to urgent.", accept: [linear/linear_update_issue], args: {id: "b7d20f11-0000-4000-8000-000000000088"}}
+- {id: ln-ui-03, query: "Retitle ENG-501 (issue ID b7d20f11-0000-4000-8000-000000000501) in Linear to 'Dashboard p95 over 3s'.", accept: [linear/linear_update_issue], args: {id: "b7d20f11-0000-4000-8000-000000000501"}, kind: paraphrase}
+- {id: ln-ui-04, query: "Mark the Linear issue MOB-77 (issue ID b7d20f11-0000-4000-8000-000000000077) as Done.", accept: [linear/linear_update_issue], args: {id: "b7d20f11-0000-4000-8000-000000000077"}, kind: contrastive}
 - {id: ln-si-01, query: "Find Linear issues mentioning 'failover' that are still in progress.", accept: [linear/linear_search_issues]}
 - {id: ln-si-02, query: "Search our Linear workspace for urgent bugs in team PLAT.", accept: [linear/linear_search_issues]}
 - {id: ln-si-03, query: "Which Linear tickets are labelled 'customer-reported'?", accept: [linear/linear_search_issues], kind: paraphrase}
 - {id: ln-si-04, query: "Look through Linear for anything about 'SSO login' in the ENG team.", accept: [linear/linear_search_issues], kind: contrastive}
 - {id: ln-gui-01, query: "What Linear issues are assigned to me?", accept: [linear/linear_get_user_issues]}
-- {id: ln-gui-02, query: "Show Priya's workload in Linear — everything assigned to her.", accept: [linear/linear_get_user_issues], kind: paraphrase}
+- {id: ln-gui-02, query: "Show Priya's workload in Linear, everything assigned to user ID c9e8a3b5-0000-4000-8000-0000000000a7.", accept: [linear/linear_get_user_issues], args: {userId: "c9e8a3b5-0000-4000-8000-0000000000a7"}, kind: paraphrase}
 - {id: ln-gui-03, query: "List my open Linear tickets, most recently updated first.", accept: [linear/linear_get_user_issues], kind: contrastive}
-- {id: ln-ac-01, query: "Comment on Linear issue ENG-412: 'Root cause is the N+1 query in the widgets endpoint.'", accept: [linear/linear_add_comment], args: {issueId: ENG-412}}
-- {id: ln-ac-02, query: "Leave a note on PLAT-88 in Linear that the failover drill is scheduled for Tuesday.", accept: [linear/linear_add_comment], args: {issueId: PLAT-88}, kind: paraphrase}
-- {id: ln-ac-03, query: "Reply on the Linear ticket MOB-77 with the TestFlight build number 4521.", accept: [linear/linear_add_comment], args: {issueId: MOB-77}, kind: contrastive}
-- {id: ln-ac-04, query: "Add a markdown comment to Linear issue GROWTH-9 with the experiment results table.", accept: [linear/linear_add_comment], args: {issueId: GROWTH-9}}
+- {id: ln-ac-01, query: "Comment on Linear issue ENG-412 (issue ID b7d20f11-0000-4000-8000-000000000412): 'Root cause is the N+1 query in the widgets endpoint.'", accept: [linear/linear_add_comment], args: {issueId: "b7d20f11-0000-4000-8000-000000000412"}}
+- {id: ln-ac-02, query: "Leave a note on PLAT-88 (issue ID b7d20f11-0000-4000-8000-000000000088) in Linear that the failover drill is scheduled for Tuesday.", accept: [linear/linear_add_comment], args: {issueId: "b7d20f11-0000-4000-8000-000000000088"}, kind: paraphrase}
+- {id: ln-ac-03, query: "Reply on the Linear ticket MOB-77 (issue ID b7d20f11-0000-4000-8000-000000000077) with the TestFlight build number 4521.", accept: [linear/linear_add_comment], args: {issueId: "b7d20f11-0000-4000-8000-000000000077"}, kind: contrastive}
+- {id: ln-ac-04, query: "Add a markdown comment to Linear issue GROWTH-9 (issue ID b7d20f11-0000-4000-8000-000000000009): '**Variant B won**, +4% signups'.", accept: [linear/linear_add_comment], args: {issueId: "b7d20f11-0000-4000-8000-000000000009"}}
 # --- Jira (only scored when the Jira server is in the catalog) ----------------------------
 - {id: jr-ci-01, query: "Create a Jira bug in project PAY: refunds stuck in 'pending' for UPI payments.", accept: [jira/jira_create_issue], args: {project_key: PAY}}
 - {id: jr-ci-02, query: "Open a Story in Jira project WEB for the new pricing page.", accept: [jira/jira_create_issue], args: {project_key: WEB}, kind: paraphrase}

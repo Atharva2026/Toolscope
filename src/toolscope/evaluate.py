@@ -8,7 +8,6 @@ the tool's JSON schema. Results are cached per (catalog, task, model, sample see
 
 from __future__ import annotations
 
-import random
 import threading
 import time
 from collections.abc import Callable
@@ -22,7 +21,7 @@ from .llm import Backend
 from .models import NONE_TOOL, Catalog, EvalRun, Sample, Task, Tool, sha256
 from .text import approx_tokens
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"  # v2: tool order is matched across catalogs (see shuffled_tools)
 SYSTEM_PROMPT = (
     "You are an assistant connected to the tools listed. Read the user's request and, if one of the "
     "tools is the right way to fulfil it, call exactly one tool with complete arguments. If no tool "
@@ -55,6 +54,16 @@ def to_openai_tool(tool: Tool, name: str) -> dict[str, Any]:
 
 def sample_seed(seed: int, task_id: str, s: int) -> int:
     return int(sha256(f"{seed}|{task_id}|{s}")[:8], 16)
+
+
+def shuffled_tools(tools: list[Tool], sseed: int) -> list[Tool]:
+    """Random order in which each tool's rank depends only on (sample seed, tool id).
+
+    Shuffling the list itself would reorder *every* tool whenever the catalog changes size, mixing
+    order noise into the before/after comparison. Here the tools shared by two catalogs keep exactly
+    the same relative order, and added tools are inserted at random positions.
+    """
+    return sorted(tools, key=lambda t: sha256(f"{sseed}|{t.id}"))
 
 
 def _norm(v: Any) -> str:
@@ -126,9 +135,7 @@ def run_eval(
 
     def one(task: Task, s: int) -> Sample:
         sseed = sample_seed(seed, task.id, s)
-        rng = random.Random(sseed)
-        order = ordered[:]
-        rng.shuffle(order)
+        order = shuffled_tools(ordered, sseed)
         primary = next((a for a in task.accept if a in ids), None)
         target_pos = next((i for i, t in enumerate(order) if t.id == primary), None)
         key = cache_key(catalog=catalog.hash, task=task.hash, model=backend.spec, seed=sseed,

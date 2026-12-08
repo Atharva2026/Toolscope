@@ -76,6 +76,7 @@ def validate_tasks(tasks: list[Task], catalog: Catalog) -> dict[str, Any]:
         "n_tasks": len(tasks),
         "n_eligible": len(eligible),
         "unknown_tools": unknown,
+        "unanswerable": unanswerable(tasks, catalog),
         "other_servers": other_servers,
         "uncovered_tools": uncovered,
         "per_tool": dict(sorted(per_tool.items(), key=lambda kv: -kv[1])),
@@ -99,6 +100,38 @@ def save_review(dir_: Path, task: Task, verdict: str, note: str = "") -> None:
     data = (yaml.safe_load(f.read_text()) or {}) if f.exists() else {}
     data.setdefault("reviews", {})[task.id] = {"hash": task.hash, "verdict": verdict, **({"note": note} if note else {})}
     f.write_text(yaml.safe_dump(data, sort_keys=True, allow_unicode=True))
+
+
+# Required parameters that identify something. A single-turn eval cannot look these up, so the request
+# has to state them; otherwise "search for the id first" is a sensible move that would score as wrong.
+_UUID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
+_ID_PARAMS: dict[str, str] = {
+    "owner": r"\b[\w.-]+/[\w.-]+|\bowned by \w+", "repo": r"\b[\w.-]+/[\w.-]+|\brepo\b",
+    "issue_number": r"\d+", "pull_number": r"\d+", "branch": r"\bbranch\b|\bon main\b|\boff main\b|\bfrom develop\b",
+    "teamId": _UUID, "id": _UUID, "issueId": _UUID, "block_id": _UUID, "page_id": _UUID, "database_id": _UUID,
+    "channel_id": r"\bC[0-9A-Z]{6,}\b", "user_id": r"\bU[0-9A-Z]{6,}\b", "thread_ts": r"\b\d{10}\.\d{6}\b",
+    "timestamp": r"\b\d{10}\.\d{6}\b", "project_key": r"\b[A-Z]{2,}\b", "issue_key": r"\b[A-Z]{2,}-\d+\b",
+    "path": r"[./~]", "source": r"[./~]", "destination": r"[./~]",
+}
+
+
+def unanswerable(tasks: list[Task], catalog: Catalog) -> dict[str, list[str]]:
+    """Task id -> required identifiers of an accepted tool that the request never states."""
+    by_id = catalog.by_id()
+    out: dict[str, list[str]] = {}
+    for t in tasks:
+        for a in t.accept:
+            if a not in by_id:
+                continue
+            for param in by_id[a].input_schema.get("required", []):
+                pat = _ID_PARAMS.get(param)
+                if pat and not re.search(pat, t.query):
+                    out.setdefault(t.id, []).append(f"{a}:{param}")
+        for value in t.args.values():
+            bare = str(value).removeprefix("./")
+            if bare not in t.query:
+                out.setdefault(t.id, []).append(f"expected {value!r} is not in the request")
+    return out
 
 
 # -- generation ------------------------------------------------------------------------------------

@@ -4,7 +4,7 @@ from toolscope.cache import Cache
 from toolscope.collide import TfidfEmbedder, collide
 from toolscope.config import GateSpec
 from toolscope.diff import diff_runs
-from toolscope.evaluate import affected_tasks, args_match, display_names, run_eval, score
+from toolscope.evaluate import affected_tasks, args_match, display_names, run_eval, score, shuffled_tools
 from toolscope.lint import lint_catalog, lint_tool
 from toolscope.llm import Selection
 from toolscope.llm.mock import MockBackend, fill_arguments
@@ -154,6 +154,7 @@ def test_task_suite_is_valid(pr_catalog, all_tasks):
     full = load_catalog("github", "filesystem", "slack", "notion", "linear", "jira")
     v = validate_tasks(all_tasks, full)
     assert v["unknown_tools"] == [] and v["uncovered_tools"] == []
+    assert v["unanswerable"] == {}
     assert 150 <= v["n_tasks"] <= 300
     assert v["per_tool"]["github/create_issue"] >= 20
 
@@ -223,3 +224,18 @@ def test_gate_fails_when_model_calls_failed():
         s.error = "backend: HTTP 503"
     rep2 = diff_runs(base, flaky)
     assert not rep2.passed and "failed" in rep2.incomplete_reason  # >5% of calls failed -> not trusted
+
+
+def test_shared_tools_keep_their_order_when_a_server_is_added(base_catalog, pr_catalog):
+    firsts = set()
+    for seed in range(200):
+        base = [t.id for t in shuffled_tools(base_catalog.tools, seed)]
+        pr = [t.id for t in shuffled_tools(pr_catalog.tools, seed) if t.server != "linear"]
+        assert base == pr
+        firsts.add(base[0])
+    assert len(firsts) > 40  # still a real shuffle, not a fixed order
+
+
+def test_validate_flags_requests_missing_a_required_id(pr_catalog):
+    bad = Task(id="b", query="Comment on ENG-412 in Linear: done", accept=["linear/linear_add_comment"])
+    assert validate_tasks([bad], pr_catalog)["unanswerable"] == {"b": ["linear/linear_add_comment:issueId"]}

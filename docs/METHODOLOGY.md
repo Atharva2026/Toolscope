@@ -11,11 +11,22 @@ from `(global seed, task id, sample index)`, so:
 
 * results are reproducible and cacheable;
 * order effects average out instead of hiding as a constant;
-* the same seeds are used for the baseline and candidate runs, so orders differ only where the catalogs differ.
+* each tool's rank depends only on the sample seed and its own id, so the tools shared by the baseline
+  and candidate catalogs keep **exactly the same relative order**; added tools are inserted among them.
+  (Prompt version v1 got this wrong and reshuffled everything; its results are archived, not used.)
 
 A **sample is correct** when the chosen tool is in the accept-set **and** its arguments validate
 against the tool's JSON schema. When a task specifies expected arguments (e.g. `owner: acme`), the
 match rate is reported separately and is not part of `correct`.
+
+## Tasks must be answerable in one turn
+
+The eval takes only the model's first call, so a request must state every identifier its tool requires
+(repo, issue id, team id, path) and any content that cannot simply be composed. Otherwise "search for
+the id first" is a reasonable move that would be scored as a mistake. `toolscope tasks validate`
+enforces the identifier half. 42 of the 234 tasks were rewritten to this rule on 2026-12-01. The audit
+was prompted by misses seen in the v1 run, but the rule was applied from the tool schemas to every task,
+whether or not the model had answered it correctly. The task suite is frozen while v2 runs are collected.
 
 ## Per-tool test
 
@@ -100,6 +111,7 @@ is an approximation that is useful for quick local iteration and off by default 
 ## Limitations
 
 * Single-turn selection only. The eval does not check that executing the tool would succeed.
+* Two-call strategies (look up, then act) are not measured; tasks are written so they are unnecessary.
 * Labels are human judgements. Review a sample (`tasks review`) and keep `ambiguous` tasks explicit.
 * LLM-generated tasks can echo description wording. Generate with a different model, prefer
   contrastive prompts, and hand-check.

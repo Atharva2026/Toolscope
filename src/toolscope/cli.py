@@ -584,6 +584,9 @@ def tasks_validate(config: ConfigOpt = Path("toolscope.yaml"),
     if v["unknown_tools"]:
         out.print(f"[red]unknown tools in accept-sets: {v['unknown_tools']}[/]")
         bad = True
+    for tid, why in v["unanswerable"].items():
+        out.print(f"[red]{tid}: not answerable in one turn ({'; '.join(why)})[/]")
+        bad = True
     if v["uncovered_tools"]:
         out.print(f"[yellow]tools with no tasks: {v['uncovered_tools']}[/]")
     if v["checked_fraction"] < min_checked:

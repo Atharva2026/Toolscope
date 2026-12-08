@@ -6,30 +6,30 @@ tasks:
 - {id: fs-rtf-02, query: "Show me the last 50 lines of /var/log/app/server.log.", accept: [filesystem/read_text_file], args: {path: /var/log/app/server.log}, kind: paraphrase}
 - {id: fs-rtf-03, query: "What's in the local file ./notes/todo.md?", accept: [filesystem/read_text_file], args: {path: ./notes/todo.md}, kind: contrastive}
 - {id: fs-rtf-04, query: "Print the first 20 lines of data/users.csv on disk.", accept: [filesystem/read_text_file], args: {path: data/users.csv}}
-- {id: fs-rmf-01, query: "Open package.json, tsconfig.json and .eslintrc.json from my project folder so we can compare them.", accept: [filesystem/read_multiple_files], kind: contrastive}
+- {id: fs-rmf-01, query: "Open ./app/package.json, ./app/tsconfig.json and ./app/.eslintrc.json so we can compare them.", accept: [filesystem/read_multiple_files], kind: contrastive}
 - {id: fs-rmf-02, query: "Read both src/a.py and src/b.py locally.", accept: [filesystem/read_multiple_files], kind: contrastive}
 - {id: fs-rmf-03, query: "Load all three local config files: dev.env, staging.env, prod.env.", accept: [filesystem/read_multiple_files], kind: paraphrase}
 - {id: fs-rmd-01, query: "Show me the image at ./screenshots/bug.png.", accept: [filesystem/read_media_file], args: {path: ./screenshots/bug.png}}
 - {id: fs-rmd-02, query: "Load the audio clip recordings/standup.mp3 from disk.", accept: [filesystem/read_media_file], args: {path: recordings/standup.mp3}, kind: paraphrase}
-- {id: fs-wf-01, query: "Save this text to ./drafts/blog.md, replacing whatever is there.", accept: [filesystem/write_file], args: {path: ./drafts/blog.md}}
+- {id: fs-wf-01, query: "Save the text 'Draft one: hello readers' to ./drafts/blog.md, replacing whatever is there.", accept: [filesystem/write_file], args: {path: ./drafts/blog.md}}
 - {id: fs-wf-02, query: "Create a new local file hello.txt containing 'hello world'.", accept: [filesystem/write_file], args: {path: hello.txt}}
-- {id: fs-wf-03, query: "Write the JSON report to out/report.json on my machine.", accept: [filesystem/write_file], args: {path: out/report.json}, kind: paraphrase}
+- {id: fs-wf-03, query: "Write the JSON {\"passed\": 28, \"failed\": 0} to out/report.json on my machine.", accept: [filesystem/write_file], args: {path: out/report.json}, kind: paraphrase}
 - {id: fs-ef-01, query: "In src/main.py, change the line 'DEBUG = True' to 'DEBUG = False'.", accept: [filesystem/edit_file], args: {path: src/main.py}}
-- {id: fs-ef-02, query: "Replace the port 8080 with 9090 in ./docker-compose.yml, but preview the diff first.", accept: [filesystem/edit_file], args: {path: ./docker-compose.yml}, kind: paraphrase}
+- {id: fs-ef-02, query: "In ./docker-compose.yml swap the line '- \"8080:8080\"' for '- \"9090:9090\"', but preview the diff first.", accept: [filesystem/edit_file], args: {path: ./docker-compose.yml}, kind: paraphrase}
 - {id: fs-ef-03, query: "Fix the typo 'recieve' -> 'receive' in docs/guide.md locally.", accept: [filesystem/edit_file], args: {path: docs/guide.md}}
 - {id: fs-cd-01, query: "Make a folder ./build/artifacts (create parents if needed).", accept: [filesystem/create_directory], args: {path: ./build/artifacts}}
 - {id: fs-cd-02, query: "Set up an empty directory called fixtures inside tests/.", accept: [filesystem/create_directory], kind: paraphrase}
 - {id: fs-ld-01, query: "What files are in ./src?", accept: [filesystem/list_directory, filesystem/list_directory_with_sizes], args: {path: ./src}}
-- {id: fs-ld-02, query: "List the contents of the Downloads folder.", accept: [filesystem/list_directory, filesystem/list_directory_with_sizes]}
+- {id: fs-ld-02, query: "List the contents of my Downloads folder, /Users/me/Downloads.", accept: [filesystem/list_directory, filesystem/list_directory_with_sizes], args: {path: "/Users/me/Downloads"}}
 - {id: fs-lds-01, query: "Which files in ./data are the biggest? Sort the listing by size.", accept: [filesystem/list_directory_with_sizes], args: {path: ./data}, kind: contrastive}
 - {id: fs-lds-02, query: "List ./uploads with file sizes.", accept: [filesystem/list_directory_with_sizes], args: {path: ./uploads}, kind: contrastive}
 - {id: fs-dt-01, query: "Give me the full recursive folder tree of ./frontend, skipping node_modules.", accept: [filesystem/directory_tree], args: {path: ./frontend}, kind: contrastive}
-- {id: fs-dt-02, query: "Show the nested structure of the whole project directory as JSON.", accept: [filesystem/directory_tree], kind: contrastive}
+- {id: fs-dt-02, query: "Show the nested structure of the whole project directory /Users/me/app as JSON.", accept: [filesystem/directory_tree], args: {path: "/Users/me/app"}, kind: contrastive}
 - {id: fs-mf-01, query: "Rename ./notes/old.md to ./notes/archive-2025.md.", accept: [filesystem/move_file]}
-- {id: fs-mf-02, query: "Move report.pdf from Downloads into ~/Documents/finance.", accept: [filesystem/move_file], kind: paraphrase}
+- {id: fs-mf-02, query: "Move /Users/me/Downloads/report.pdf to /Users/me/Documents/finance/report.pdf.", accept: [filesystem/move_file], kind: paraphrase}
 - {id: fs-sf-01, query: "Find all .yaml files anywhere under ./deploy on my disk.", accept: [filesystem/search_files], kind: contrastive}
 - {id: fs-sf-02, query: "Where on this machine is a file called settings.local.json inside ./projects?", accept: [filesystem/search_files], kind: contrastive}
-- {id: fs-sf-03, query: "Locate every test_*.py file in the local repo checkout.", accept: [filesystem/search_files], kind: paraphrase}
+- {id: fs-sf-03, query: "Locate every test_*.py file in the local repo checkout at /Users/me/app.", accept: [filesystem/search_files], kind: paraphrase}
 - {id: fs-gfi-01, query: "When was ./data/export.csv last modified and how large is it?", accept: [filesystem/get_file_info], args: {path: ./data/export.csv}}
 - {id: fs-gfi-02, query: "Check the permissions on /etc/app/secrets.env without reading it.", accept: [filesystem/get_file_info], args: {path: /etc/app/secrets.env}, kind: paraphrase}
 - {id: fs-lad-01, query: "Which directories are you allowed to access on my computer?", accept: [filesystem/list_allowed_directories]}

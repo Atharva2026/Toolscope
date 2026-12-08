@@ -21,9 +21,9 @@ tasks:
 - {id: gh-ci-15, query: "acme/storefront needs an issue: product images 404 on the CDN for SKUs with spaces.", accept: [github/create_issue], args: {owner: acme, repo: storefront}, kind: paraphrase}
 - {id: gh-ci-16, query: "Write up a bug report for the open source repo encode/httpx: timeouts are ignored with HTTP/2.", accept: [github/create_issue], args: {owner: encode, repo: httpx}, kind: paraphrase}
 - {id: gh-ci-17, query: "Open an issue on GitHub for acme/billing so we remember to migrate off the deprecated Stripe API.", accept: [github/create_issue], args: {owner: acme, repo: billing}, kind: contrastive}
-- {id: gh-ci-18, query: "Log a bug: the search page crashes when the query is empty.", accept: [github/create_issue, linear/linear_create_issue], kind: ambiguous}
-- {id: gh-ci-19, query: "Create an issue titled 'Upgrade Postgres to 17' for the platform work.", accept: [github/create_issue, linear/linear_create_issue], kind: ambiguous}
-- {id: gh-ci-20, query: "Track this as a bug please: users can't reset passwords from the mobile web.", accept: [github/create_issue, linear/linear_create_issue], kind: ambiguous}
+- {id: gh-ci-18, query: "Log a bug in either tracker, GitHub repo acme/web or Linear team ID a1c4e7d2-0000-4000-8000-0000000000e1: the search page crashes when the query is empty.", accept: [github/create_issue, linear/linear_create_issue], kind: ambiguous}
+- {id: gh-ci-19, query: "Create an issue titled 'Upgrade Postgres to 17' for the platform work, in GitHub repo acme/infra or Linear team ID a1c4e7d2-0000-4000-8000-0000000000e2, whichever you can.", accept: [github/create_issue, linear/linear_create_issue], kind: ambiguous}
+- {id: gh-ci-20, query: "Track this as a bug please, in GitHub acme/mobile or Linear team ID a1c4e7d2-0000-4000-8000-0000000000e4: users can't reset passwords from the mobile web.", accept: [github/create_issue, linear/linear_create_issue], kind: ambiguous}
 - {id: gh-ci-21, query: "Start an issue thread in rust-lang/rustfmt about formatting of let-else chains.", accept: [github/create_issue], args: {owner: rust-lang, repo: rustfmt}, kind: paraphrase}
 - {id: gh-ci-22, query: "In the acme/docs repository, file an issue that the API reference is missing the webhooks section.", accept: [github/create_issue], args: {owner: acme, repo: docs}}
 # --- list_issues --------------------------------------------------------------------------
@@ -55,27 +55,27 @@ tasks:
 # --- update_issue -------------------------------------------------------------------------
 - {id: gh-ui-01, query: "Close issue #42 in acme/storefront.", accept: [github/update_issue], args: {owner: acme, repo: storefront, issue_number: 42}}
 - {id: gh-ui-02, query: "Rename issue 118 in octo-org/api-gateway to 'Limiter returns wrong status code'.", accept: [github/update_issue], args: {owner: octo-org, repo: api-gateway, issue_number: 118}}
-- {id: gh-ui-03, query: "Add the 'priority-high' label to acme/worker#77.", accept: [github/update_issue], args: {owner: acme, repo: worker, issue_number: 77}}
+- {id: gh-ui-03, query: "Set the labels on acme/worker#77 to exactly 'bug' and 'priority-high'.", accept: [github/update_issue], args: {owner: acme, repo: worker, issue_number: 77}}
 - {id: gh-ui-04, query: "Reopen issue number 9 on shahlab/notes-app, it's happening again.", accept: [github/update_issue], args: {owner: shahlab, repo: notes-app, issue_number: 9}}
 - {id: gh-ui-05, query: "Assign acme/infra issue 230 to @maria-ops.", accept: [github/update_issue], args: {owner: acme, repo: infra, issue_number: 230}}
-- {id: gh-ui-06, query: "Change the body of GitHub issue #15 in acme/mobile to include the Android 15 repro steps.", accept: [github/update_issue], args: {owner: acme, repo: mobile, issue_number: 15}, kind: contrastive}
+- {id: gh-ui-06, query: "Change the body of GitHub issue #15 in acme/mobile to 'Repro on Android 15: open the app, lock the phone, send a push, two arrive.'", accept: [github/update_issue], args: {owner: acme, repo: mobile, issue_number: 15}, kind: contrastive}
 - {id: gh-ui-07, query: "Mark acme/billing issue 61 as done.", accept: [github/update_issue], args: {owner: acme, repo: billing, issue_number: 61}, kind: paraphrase}
 - {id: gh-ui-08, query: "Move issue 4 in acme/docs into milestone 3.", accept: [github/update_issue], args: {owner: acme, repo: docs, issue_number: 4}}
 - {id: gh-ui-09, query: "Edit the title of issue #300 in the GitHub repo acme/design-system to 'Focus ring missing on Button'.", accept: [github/update_issue], args: {owner: acme, repo: design-system, issue_number: 300}, kind: contrastive}
 - {id: gh-ui-10, query: "Remove all labels from acme/storefront issue 88 and set it back to open.", accept: [github/update_issue], args: {owner: acme, repo: storefront, issue_number: 88}}
 - {id: gh-ui-11, query: "The fix shipped — please close out issue 512 in tiangolo/fastapi.", accept: [github/update_issue], args: {owner: tiangolo, repo: fastapi, issue_number: 512}, kind: paraphrase}
-- {id: gh-ui-12, query: "Bump issue 23 in encode/httpx: add the label 'needs-triage'.", accept: [github/update_issue], args: {owner: encode, repo: httpx, issue_number: 23}, kind: paraphrase}
+- {id: gh-ui-12, query: "Bump issue 23 in encode/httpx: its labels should now be just 'needs-triage'.", accept: [github/update_issue], args: {owner: encode, repo: httpx, issue_number: 23}, kind: paraphrase}
 # --- add_issue_comment --------------------------------------------------------------------
 - {id: gh-ac-01, query: "Comment on acme/storefront issue 42: 'Fixed in v2.3.1, please verify.'", accept: [github/add_issue_comment], args: {owner: acme, repo: storefront, issue_number: 42}}
 - {id: gh-ac-02, query: "Reply on issue #118 of octo-org/api-gateway that I can reproduce it on staging.", accept: [github/add_issue_comment], args: {owner: octo-org, repo: api-gateway, issue_number: 118}}
 - {id: gh-ac-03, query: "Leave a note on acme/worker#77 asking the reporter for heap dump logs.", accept: [github/add_issue_comment], args: {owner: acme, repo: worker, issue_number: 77}, kind: paraphrase}
 - {id: gh-ac-04, query: "Post 'Thanks, merging the fix today' as a comment on issue 9 in shahlab/notes-app.", accept: [github/add_issue_comment], args: {owner: shahlab, repo: notes-app, issue_number: 9}}
-- {id: gh-ac-05, query: "Add a comment to GitHub issue 230 in acme/infra linking the runbook.", accept: [github/add_issue_comment], args: {owner: acme, repo: infra, issue_number: 230}, kind: contrastive}
+- {id: gh-ac-05, query: "Add a comment to GitHub issue 230 in acme/infra linking the runbook: https://wiki.acme.dev/tls-runbook", accept: [github/add_issue_comment], args: {owner: acme, repo: infra, issue_number: 230}, kind: contrastive}
 - {id: gh-ac-06, query: "Tell the folks on acme/mobile issue 15 that the beta build has the fix.", accept: [github/add_issue_comment], args: {owner: acme, repo: mobile, issue_number: 15}, kind: paraphrase}
 - {id: gh-ac-07, query: "On issue 61 in acme/billing, comment that finance signed off.", accept: [github/add_issue_comment], args: {owner: acme, repo: billing, issue_number: 61}}
-- {id: gh-ac-08, query: "Drop a +1 comment with my repro details on pallets/flask issue 5120.", accept: [github/add_issue_comment], args: {owner: pallets, repo: flask, issue_number: 5120}, kind: paraphrase}
+- {id: gh-ac-08, query: "Drop a comment on pallets/flask issue 5120: '+1, reproduced on 3.0.2 with Python 3.12'.", accept: [github/add_issue_comment], args: {owner: pallets, repo: flask, issue_number: 5120}, kind: paraphrase}
 - {id: gh-ac-09, query: "Write a comment on the GitHub issue acme/docs#4 saying the webhook page draft is ready.", accept: [github/add_issue_comment], args: {owner: acme, repo: docs, issue_number: 4}, kind: contrastive}
-- {id: gh-ac-10, query: "Respond to issue 300 in acme/design-system with a link to the Figma spec.", accept: [github/add_issue_comment], args: {owner: acme, repo: design-system, issue_number: 300}}
+- {id: gh-ac-10, query: "Respond to issue 300 in acme/design-system with the Figma spec link https://figma.com/file/btn-focus", accept: [github/add_issue_comment], args: {owner: acme, repo: design-system, issue_number: 300}}
 - {id: gh-ac-11, query: "Ask on encode/httpx issue 23 whether this still happens on 0.28.", accept: [github/add_issue_comment], args: {owner: encode, repo: httpx, issue_number: 23}, kind: paraphrase}
 - {id: gh-ac-12, query: "Comment 'duplicate of #40' on issue 88 in acme/storefront.", accept: [github/add_issue_comment], args: {owner: acme, repo: storefront, issue_number: 88}}
 # --- get_issue ----------------------------------------------------------------------------
