@@ -1,0 +1,77 @@
+{
+  "base_model": "groq:openai/gpt-oss-20b",
+  "new_model": "groq:openai/gpt-oss-20b",
+  "base_catalog": "34d67d42b996e598",
+  "new_catalog": "5a84583cd108683e",
+  "added": [
+    "linear/linear_add_comment",
+    "linear/linear_create_issue",
+    "linear/linear_get_user_issues",
+    "linear/linear_search_issues",
+    "linear/linear_update_issue"
+  ],
+  "removed": [],
+  "k": 1,
+  "gate": {
+    "alpha": 0.05,
+    "min_drop": 0.1,
+    "correction": "bh",
+    "min_tasks": 5,
+    "outcome": "majority"
+  },
+  "overall": {
+    "n_tasks": 17,
+    "base_acc": 0.9412,
+    "new_acc": 0.9412,
+    "delta": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "losses": 0,
+    "gains": 0,
+    "p_value": 1.0,
+    "new_only_tasks": 0,
+    "failed_fraction": 0.0
+  },
+  "tools": [
+    {
+      "tool": "github/create_issue",
+      "n_tasks": 17,
+      "base_acc": 0.9412,
+      "new_acc": 0.9412,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.9412,
+      "new_pass_k": 0.9412,
+      "confusions": [
+        [
+          "none",
+          1
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "ok"
+    }
+  ],
+  "position": {
+    "accuracy_by_position": {
+      "third_1": 1.0,
+      "third_2": 1.0,
+      "third_3": 0.8889
+    },
+    "spread": 0.1111,
+    "order_disagreement": 0.0
+  },
+  "tokens": {
+    "base_description_tokens": 1582,
+    "new_description_tokens": 1901
+  },
+  "passed": true,
+  "incomplete_reason": null
+}

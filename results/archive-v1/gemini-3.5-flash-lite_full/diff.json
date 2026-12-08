@@ -1,0 +1,468 @@
+{
+  "base_model": "gemini:gemini-3.5-flash-lite",
+  "new_model": "gemini:gemini-3.5-flash-lite",
+  "base_catalog": "34d67d42b996e598",
+  "new_catalog": "5a84583cd108683e",
+  "added": [
+    "linear/linear_add_comment",
+    "linear/linear_create_issue",
+    "linear/linear_get_user_issues",
+    "linear/linear_search_issues",
+    "linear/linear_update_issue"
+  ],
+  "removed": [],
+  "k": 3,
+  "gate": {
+    "alpha": 0.05,
+    "min_drop": 0.1,
+    "correction": "bh",
+    "min_tasks": 5,
+    "outcome": "majority"
+  },
+  "overall": {
+    "n_tasks": 107,
+    "base_acc": 0.8006,
+    "new_acc": 0.8037,
+    "delta": 0.0031,
+    "ci": [
+      -0.0218,
+      0.028
+    ],
+    "losses": 0,
+    "gains": 5,
+    "p_value": 0.0625,
+    "new_only_tasks": 23,
+    "failed_fraction": 0.222
+  },
+  "tools": [
+    {
+      "tool": "github/list_issues",
+      "n_tasks": 12,
+      "base_acc": 1.0,
+      "new_acc": 0.9444,
+      "delta": -0.0556,
+      "ci_low": -0.1389,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 1.0,
+      "new_pass_k": 0.8333,
+      "confusions": [
+        [
+          "github/search_issues",
+          2
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "ok"
+    },
+    {
+      "tool": "github/get_issue",
+      "n_tasks": 8,
+      "base_acc": 1.0,
+      "new_acc": 1.0,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 1.0,
+      "new_pass_k": 1.0,
+      "confusions": [],
+      "flagged_pairs": [],
+      "status": "ok"
+    },
+    {
+      "tool": "github/search_issues",
+      "n_tasks": 12,
+      "base_acc": 1.0,
+      "new_acc": 1.0,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 1.0,
+      "new_pass_k": 1.0,
+      "confusions": [],
+      "flagged_pairs": [],
+      "status": "ok"
+    },
+    {
+      "tool": "github/create_issue",
+      "n_tasks": 22,
+      "base_acc": 0.697,
+      "new_acc": 0.7121,
+      "delta": 0.0152,
+      "ci_low": -0.0455,
+      "ci_high": 0.0758,
+      "losses": 0,
+      "gains": 1,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.6364,
+      "new_pass_k": 0.5909,
+      "confusions": [
+        [
+          "github/search_repositories",
+          9
+        ],
+        [
+          "slack/slack_list_channels",
+          4
+        ],
+        [
+          "linear/linear_search_issues",
+          4
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "ok"
+    },
+    {
+      "tool": "github/add_issue_comment",
+      "n_tasks": 12,
+      "base_acc": 0.8611,
+      "new_acc": 0.8889,
+      "delta": 0.0278,
+      "ci_low": 0.0,
+      "ci_high": 0.0833,
+      "losses": 0,
+      "gains": 1,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.8333,
+      "new_pass_k": 0.8333,
+      "confusions": [
+        [
+          "notion/notion_search",
+          3
+        ],
+        [
+          "github/get_issue",
+          1
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "ok"
+    },
+    {
+      "tool": "github/update_issue",
+      "n_tasks": 12,
+      "base_acc": 0.8611,
+      "new_acc": 0.8889,
+      "delta": 0.0278,
+      "ci_low": 0.0,
+      "ci_high": 0.0833,
+      "losses": 0,
+      "gains": 1,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.8333,
+      "new_pass_k": 0.8333,
+      "confusions": [
+        [
+          "github/get_issue",
+          4
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "ok"
+    },
+    {
+      "tool": "filesystem/list_directory_with_sizes",
+      "n_tasks": 2,
+      "base_acc": 1.0,
+      "new_acc": 0.8333,
+      "delta": -0.1667,
+      "ci_low": -0.3333,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 1.0,
+      "new_pass_k": 0.5,
+      "confusions": [
+        [
+          "filesystem/list_allowed_directories",
+          1
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    },
+    {
+      "tool": "filesystem/read_text_file",
+      "n_tasks": 4,
+      "base_acc": 1.0,
+      "new_acc": 0.9167,
+      "delta": -0.0833,
+      "ci_low": -0.25,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 1.0,
+      "new_pass_k": 0.75,
+      "confusions": [
+        [
+          "filesystem/list_allowed_directories",
+          1
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    },
+    {
+      "tool": "filesystem/create_directory",
+      "n_tasks": 2,
+      "base_acc": 0.6667,
+      "new_acc": 0.6667,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.5,
+      "new_pass_k": 0.5,
+      "confusions": [
+        [
+          "filesystem/list_allowed_directories",
+          2
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    },
+    {
+      "tool": "filesystem/directory_tree",
+      "n_tasks": 2,
+      "base_acc": 0.5,
+      "new_acc": 0.5,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.5,
+      "new_pass_k": 0.5,
+      "confusions": [
+        [
+          "filesystem/list_allowed_directories",
+          3
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    },
+    {
+      "tool": "filesystem/edit_file",
+      "n_tasks": 3,
+      "base_acc": 0.4444,
+      "new_acc": 0.4444,
+      "delta": -0.0,
+      "ci_low": -0.3333,
+      "ci_high": 0.3333,
+      "losses": 0,
+      "gains": 1,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.3333,
+      "new_pass_k": 0.0,
+      "confusions": [
+        [
+          "filesystem/list_allowed_directories",
+          4
+        ],
+        [
+          "filesystem/read_text_file",
+          1
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    },
+    {
+      "tool": "filesystem/get_file_info",
+      "n_tasks": 1,
+      "base_acc": 1.0,
+      "new_acc": 1.0,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 1.0,
+      "new_pass_k": 1.0,
+      "confusions": [],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    },
+    {
+      "tool": "filesystem/list_directory",
+      "n_tasks": 2,
+      "base_acc": 0.5,
+      "new_acc": 0.5,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.5,
+      "new_pass_k": 0.5,
+      "confusions": [
+        [
+          "filesystem/list_allowed_directories",
+          3
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    },
+    {
+      "tool": "filesystem/move_file",
+      "n_tasks": 2,
+      "base_acc": 0.5,
+      "new_acc": 0.5,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.5,
+      "new_pass_k": 0.5,
+      "confusions": [
+        [
+          "filesystem/list_allowed_directories",
+          3
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    },
+    {
+      "tool": "filesystem/read_media_file",
+      "n_tasks": 2,
+      "base_acc": 1.0,
+      "new_acc": 1.0,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 1.0,
+      "new_pass_k": 1.0,
+      "confusions": [],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    },
+    {
+      "tool": "filesystem/search_files",
+      "n_tasks": 3,
+      "base_acc": 0.6667,
+      "new_acc": 0.6667,
+      "delta": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.6667,
+      "new_pass_k": NaN,
+      "confusions": [
+        [
+          "filesystem/list_allowed_directories",
+          3
+        ],
+        [
+          "error",
+          1
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    },
+    {
+      "tool": "filesystem/read_multiple_files",
+      "n_tasks": 3,
+      "base_acc": 0.2222,
+      "new_acc": 0.3333,
+      "delta": 0.1111,
+      "ci_low": 0.0,
+      "ci_high": 0.3333,
+      "losses": 0,
+      "gains": 0,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.0,
+      "new_pass_k": 0.3333,
+      "confusions": [
+        [
+          "filesystem/list_allowed_directories",
+          6
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    },
+    {
+      "tool": "filesystem/write_file",
+      "n_tasks": 3,
+      "base_acc": 0.1111,
+      "new_acc": 0.2222,
+      "delta": 0.1111,
+      "ci_low": 0.0,
+      "ci_high": 0.3333,
+      "losses": 0,
+      "gains": 1,
+      "p_value": 1.0,
+      "p_adj": 1.0,
+      "base_pass_k": 0.0,
+      "new_pass_k": 0.0,
+      "confusions": [
+        [
+          "filesystem/list_allowed_directories",
+          7
+        ]
+      ],
+      "flagged_pairs": [],
+      "status": "underpowered"
+    }
+  ],
+  "position": {
+    "accuracy_by_position": {
+      "third_1": 0.4421,
+      "third_2": 0.4603,
+      "third_3": 0.4028
+    },
+    "spread": 0.0575,
+    "order_disagreement": 0.1071
+  },
+  "tokens": {
+    "base_description_tokens": 1582,
+    "new_description_tokens": 1901
+  },
+  "passed": false,
+  "incomplete_reason": "22% of model calls failed (quota or network); re-run the eval to resume from cache before trusting the gate"
+}

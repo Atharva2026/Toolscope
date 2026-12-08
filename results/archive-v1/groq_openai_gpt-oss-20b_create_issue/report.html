@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolScope Report</title>
+<style>
+:root {
+  --bg: #fbfbf9; --fg: #1d1d1b; --muted: #6b6b66; --line: #e4e3dd; --card: #ffffff;
+  --accent: #2f6fdf; --bad: #c2412d; --good: #2c8a4b; --warn: #b7791f; --chip: #f1f0ea;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --fg: #ecebe6; --muted: #a09f98; --line: #2e2e2b; --card: #1c1c1a;
+    --accent: #78a6f5; --bad: #f0806a; --good: #6cc98a; --warn: #e3b25a; --chip: #262624;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --fg: #ecebe6; --muted: #a09f98; --line: #2e2e2b; --card: #1c1c1a;
+  --accent: #78a6f5; --bad: #f0806a; --good: #6cc98a; --warn: #e3b25a; --chip: #262624;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 40px 0 10px; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.card .v { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+.badge.fail { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
+.badge.pass { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+td.num, th.num { text-align: right; }
+tr:last-child td { border-bottom: 0; }
+code { font-family: var(--mono); font-size: 12.5px; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+.regressed { color: var(--bad); font-weight: 600; } .improved { color: var(--good); font-weight: 600; }
+.underpowered { color: var(--muted); } .flag { color: var(--warn); }
+.chart { width: 100%; height: auto; max-width: 720px; display: block; }
+.chart .grid { stroke: var(--line); } .chart .tick { fill: var(--muted); font-size: 11px; }
+.chart .axis { fill: var(--muted); font-size: 12px; }
+.chart .pt { fill: var(--muted); opacity: .45; } .chart .pt.hi { fill: var(--bad); opacity: .9; }
+.chart .bar { fill: var(--accent); }
+.note { color: var(--muted); font-size: 13.5px; max-width: 760px; }
+.warn { border-left: 3px solid var(--warn); padding: 8px 12px; background: var(--card); border-radius: 6px; }
+.desc { white-space: normal; max-width: 520px; }
+footer { margin-top: 48px; color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+<h1>ToolScope report</h1>
+<p class="sub">Tool-selection diff · 2026-11-30 11:17 UTC</p>
+
+<div class="cards">
+  <div class="card"><div class="k">Gate</div><div class="v"><span class="badge pass">passed</span></div></div>
+  <div class="card"><div class="k">Overall accuracy</div><div class="v">94% → 88%</div></div>
+  <div class="card"><div class="k">Paired tasks</div><div class="v">17</div></div>
+  <div class="card"><div class="k">Tools added</div><div class="v">5</div></div>
+  <div class="card"><div class="k">Description tokens</div><div class="v">1901</div></div>
+</div>
+<p class="note">Model <code>groq:openai/gpt-oss-20b</code>, k=1 samples per task with the tool order shuffled per sample. A tool regresses when its accuracy drops by ≥ 10 points <em>and</em> the exact McNemar test on paired task outcomes is significant at α=0.05 after bh correction across tools. Overall Δ -6 pts (95% CI -18 to +0).</p>
+
+<h2>Per-tool results</h2>
+<div class="scroll"><table>
+<thead><tr><th>status</th><th>tool</th><th class="num">tasks</th><th class="num">before</th><th class="num">after</th><th class="num">Δ pts</th><th>95% CI</th><th class="num">flips −/+</th><th class="num">p</th><th class="num">p adj</th><th class="num">pass^k after</th><th>picked instead</th></tr></thead>
+<tbody>
+<tr><td class="ok">ok</td><td><code>github/create_issue</code></td><td class="num">17</td><td class="num">94%</td><td class="num">88%</td><td class="num">-6</td><td>-18 … +0</td><td class="num">1/0</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">88%</td>
+<td><code>github/search_issues</code> ×1, <code>invalid:__invalid__</code> ×1</td></tr>
+</tbody></table></div>
+
+<h2>Position sensitivity</h2>
+<p class="note">Accuracy by where the correct tool sat in the shuffled list. 0% of tasks gave different answers across samples that differed only in tool order; spread between thirds +40 pts.</p>
+<svg viewBox="0 0 640 98" class="chart" role="img"><text x="112" y="23" class="tick" text-anchor="end">third 1</text><rect x="120" y="8" width="460.0" height="22" rx="3" class="bar"/><text x="586.0" y="23" class="tick">100%</text><text x="112" y="53" class="tick" text-anchor="end">third 2</text><rect x="120" y="38" width="460.0" height="22" rx="3" class="bar"/><text x="586.0" y="53" class="tick">100%</text><text x="112" y="83" class="tick" text-anchor="end">third 3</text><rect x="120" y="68" width="276.0" height="22" rx="3" class="bar"/><text x="402.0" y="83" class="tick">60%</text></svg>
+
+<h2>Does description similarity predict confusion?</h2>
+<p class="note">Each point is an ordered pair of tools (target → other). Spearman ρ = 0.187, AUC for ≥10% confusion = nan over 63 pairs (tfidf embeddings). Red: pairs where the other tool took ≥10% of the target's samples.</p>
+<svg viewBox="0 0 640 340" class="chart" role="img" aria-label="share of tasks answered with the other tool vs description similarity (cosine)"><line x1="48" x2="626" y1="300.0" y2="300.0" class="grid"/><text x="42" y="304.0" class="tick" text-anchor="end">0.00</text><text x="48.0" y="316" class="tick" text-anchor="middle">0.00</text><line x1="48" x2="626" y1="228.5" y2="228.5" class="grid"/><text x="42" y="232.5" class="tick" text-anchor="end">0.02</text><text x="192.5" y="316" class="tick" text-anchor="middle">0.18</text><line x1="48" x2="626" y1="157.0" y2="157.0" class="grid"/><text x="42" y="161.0" class="tick" text-anchor="end">0.03</text><text x="337.0" y="316" class="tick" text-anchor="middle">0.36</text><line x1="48" x2="626" y1="85.5" y2="85.5" class="grid"/><text x="42" y="89.5" class="tick" text-anchor="end">0.05</text><text x="481.5" y="316" class="tick" text-anchor="middle">0.53</text><line x1="48" x2="626" y1="14.0" y2="14.0" class="grid"/><text x="42" y="18.0" class="tick" text-anchor="end">0.06</text><text x="626.0" y="316" class="tick" text-anchor="middle">0.71</text><text x="344" y="334" class="axis" text-anchor="middle">description similarity (cosine)</text><text transform="translate(12 150) rotate(-90)" class="axis" text-anchor="middle">share of tasks answered with the other tool</text><circle cx="207.3" cy="300.0" r="3" class="pt"><title>github/create_issue → filesystem/create_directory (0.20, 0.00)</title></circle><circle cx="99.6" cy="300.0" r="3" class="pt"><title>github/create_issue → filesystem/edit_file (0.06, 0.00)</title></circle><circle cx="159.5" cy="300.0" r="3" class="pt"><title>github/create_issue → filesystem/write_file (0.14, 0.00)</title></circle><circle cx="275.5" cy="300.0" r="3" class="pt"><title>github/create_issue → github/add_issue_comment (0.28, 0.00)</title></circle><circle cx="477.0" cy="300.0" r="3" class="pt"><title>github/create_issue → github/create_branch (0.53, 0.00)</title></circle><circle cx="373.9" cy="300.0" r="3" class="pt"><title>github/create_issue → github/create_or_update_file (0.40, 0.00)</title></circle><circle cx="479.6" cy="300.0" r="3" class="pt"><title>github/create_issue → github/create_pull_request (0.53, 0.00)</title></circle><circle cx="251.3" cy="300.0" r="3" class="pt"><title>github/create_issue → github/create_pull_request_review (0.25, 0.00)</title></circle><circle cx="598.5" cy="300.0" r="3" class="pt"><title>github/create_issue → github/create_repository (0.68, 0.00)</title></circle><circle cx="198.8" cy="300.0" r="3" class="pt"><title>github/create_issue → github/fork_repository (0.19, 0.00)</title></circle><circle cx="184.2" cy="300.0" r="3" class="pt"><title>github/create_issue → github/get_file_contents (0.17, 0.00)</title></circle><circle cx="502.6" cy="300.0" r="3" class="pt"><title>github/create_issue → github/get_issue (0.56, 0.00)</title></circle><circle cx="168.4" cy="300.0" r="3" class="pt"><title>github/create_issue → github/list_commits (0.15, 0.00)</title></circle><circle cx="443.9" cy="300.0" r="3" class="pt"><title>github/create_issue → github/list_issues (0.49, 0.00)</title></circle><circle cx="93.4" cy="300.0" r="3" class="pt"><title>github/create_issue → github/list_pull_requests (0.06, 0.00)</title></circle><circle cx="157.6" cy="300.0" r="3" class="pt"><title>github/create_issue → github/push_files (0.13, 0.00)</title></circle><circle cx="161.3" cy="300.0" r="3" class="pt"><title>github/create_issue → github/search_code (0.14, 0.00)</title></circle><circle cx="440.1" cy="40.0" r="3" class="pt"><title>github/create_issue → github/search_issues (0.48, 0.06)</title></circle><circle cx="272.9" cy="300.0" r="3" class="pt"><title>github/create_issue → github/search_repositories (0.28, 0.00)</title></circle><circle cx="141.6" cy="300.0" r="3" class="pt"><title>github/create_issue → github/search_users (0.12, 0.00)</title></circle><circle cx="467.8" cy="300.0" r="3" class="pt"><title>github/create_issue → github/update_issue (0.52, 0.00)</title></circle><circle cx="168.3" cy="300.0" r="3" class="pt"><title>github/create_issue → linear/linear_add_comment (0.15, 0.00)</title></circle><circle cx="352.9" cy="300.0" r="3" class="pt"><title>github/create_issue → linear/linear_create_issue (0.38, 0.00)</title></circle><circle cx="188.3" cy="300.0" r="3" class="pt"><title>github/create_issue → linear/linear_get_user_issues (0.17, 0.00)</title></circle><circle cx="174.0" cy="300.0" r="3" class="pt"><title>github/create_issue → linear/linear_search_issues (0.15, 0.00)</title></circle><circle cx="222.6" cy="300.0" r="3" class="pt"><title>github/create_issue → linear/linear_update_issue (0.21, 0.00)</title></circle><circle cx="76.9" cy="300.0" r="3" class="pt"><title>github/create_issue → notion/notion_append_block_children (0.04, 0.00)</title></circle><circle cx="187.2" cy="300.0" r="3" class="pt"><title>github/create_issue → notion/notion_create_comment (0.17, 0.00)</title></circle><circle cx="289.4" cy="300.0" r="3" class="pt"><title>github/create_issue → notion/notion_create_database (0.30, 0.00)</title></circle><circle cx="277.6" cy="300.0" r="3" class="pt"><title>github/create_issue → notion/notion_create_database_item (0.28, 0.00)</title></circle><circle cx="94.1" cy="300.0" r="3" class="pt"><title>github/create_issue → slack/slack_post_message (0.06, 0.00)</title></circle></svg>
+<h2>Similarity to the new server vs accuracy drop</h2>
+<p class="note">One point per pre-existing tool. Spearman ρ = nan; red points regressed.</p>
+<svg viewBox="0 0 640 340" class="chart" role="img" aria-label="accuracy drop vs max similarity to a newly added tool"><line x1="48" x2="626" y1="300.0" y2="300.0" class="grid"/><text x="42" y="304.0" class="tick" text-anchor="end">0.00</text><text x="48.0" y="316" class="tick" text-anchor="middle">0.00</text><line x1="48" x2="626" y1="228.5" y2="228.5" class="grid"/><text x="42" y="232.5" class="tick" text-anchor="end">0.02</text><text x="192.5" y="316" class="tick" text-anchor="middle">0.10</text><line x1="48" x2="626" y1="157.0" y2="157.0" class="grid"/><text x="42" y="161.0" class="tick" text-anchor="end">0.03</text><text x="337.0" y="316" class="tick" text-anchor="middle">0.20</text><line x1="48" x2="626" y1="85.5" y2="85.5" class="grid"/><text x="42" y="89.5" class="tick" text-anchor="end">0.05</text><text x="481.5" y="316" class="tick" text-anchor="middle">0.30</text><line x1="48" x2="626" y1="14.0" y2="14.0" class="grid"/><text x="42" y="18.0" class="tick" text-anchor="end">0.06</text><text x="626.0" y="316" class="tick" text-anchor="middle">0.39</text><text x="344" y="334" class="axis" text-anchor="middle">max similarity to a newly added tool</text><text transform="translate(12 150) rotate(-90)" class="axis" text-anchor="middle">accuracy drop</text><circle cx="598.5" cy="40.0" r="3" class="pt"><title>github/create_issue (0.38, 0.06)</title></circle></svg>
+
+
+<h2>Collision check (at-risk pairs)</h2>
+<p class="note">Cross-server pairs whose descriptions are near-duplicates (tfidf, threshold 0.3).</p>
+<div class="scroll"><table>
+<thead><tr><th>tool</th><th>tool</th><th class="num">similarity</th></tr></thead>
+<tbody>
+<tr><td><code>github/add_issue_comment</code></td><td><code>linear/linear_add_comment</code></td><td class="num">0.54</td></tr><tr><td><code>github/update_issue</code></td><td><code>linear/linear_update_issue</code></td><td class="num">0.47</td></tr><tr><td><code>github/search_repositories</code></td><td><code>notion/notion_search</code></td><td class="num">0.47</td></tr><tr><td><code>github/search_users</code></td><td><code>notion/notion_search</code></td><td class="num">0.40</td></tr><tr><td><code>github/search_users</code></td><td><code>slack/slack_get_users</code></td><td class="num">0.38</td></tr><tr><td><code>github/create_issue</code></td><td><code>linear/linear_create_issue</code></td><td class="num">0.38</td></tr><tr><td><code>github/search_issues</code></td><td><code>notion/notion_search</code></td><td class="num">0.37</td></tr><tr><td><code>github/add_issue_comment</code></td><td><code>slack/slack_add_reaction</code></td><td class="num">0.35</td></tr><tr><td><code>github/search_users</code></td><td><code>slack/slack_get_user_profile</code></td><td class="num">0.35</td></tr><tr><td><code>filesystem/write_file</code></td><td><code>github/get_file_contents</code></td><td class="num">0.32</td></tr><tr><td><code>github/search_code</code></td><td><code>notion/notion_search</code></td><td class="num">0.32</td></tr><tr><td><code>filesystem/get_file_info</code></td><td><code>github/get_file_contents</code></td><td class="num">0.31</td></tr><tr><td><code>github/update_issue</code></td><td><code>notion/notion_update_page_properties</code></td><td class="num">0.30</td></tr><tr><td><code>github/get_issue</code></td><td><code>slack/slack_get_user_profile</code></td><td class="num">0.30</td></tr></tbody></table></div>
+
+<h2>Description lint</h2>
+<p class="note">Mean rubric score 43.0/100; 100% of descriptions have at least one smell. Lowest-scoring:</p>
+<div class="scroll"><table>
+<thead><tr><th>tool</th><th class="num">score</th><th>smells</th></tr></thead>
+<tbody>
+<tr><td><code>github/add_issue_comment</code></td><td class="num">12</td><td class="desc">no usage guidance — doesn&#39;t say when (not) to use it; parameters unexplained; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>github/search_code</code></td><td class="num">12</td><td class="desc">no usage guidance — doesn&#39;t say when (not) to use it; parameters unexplained; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>github/search_users</code></td><td class="num">12</td><td class="desc">no usage guidance — doesn&#39;t say when (not) to use it; parameters unexplained; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>github/create_pull_request_review</code></td><td class="num">20</td><td class="desc">purpose unclear — description barely restates the tool name; no usage guidance — doesn&#39;t say when (not) to use it; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>github/get_pull_request_reviews</code></td><td class="num">20</td><td class="desc">purpose unclear — description barely restates the tool name; no usage guidance — doesn&#39;t say when (not) to use it; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>github/merge_pull_request</code></td><td class="num">20</td><td class="desc">purpose unclear — description barely restates the tool name; no usage guidance — doesn&#39;t say when (not) to use it; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>github/search_repositories</code></td><td class="num">20</td><td class="desc">purpose unclear — description barely restates the tool name; no usage guidance — doesn&#39;t say when (not) to use it; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>notion/notion_delete_block</code></td><td class="num">20</td><td class="desc">purpose unclear — description barely restates the tool name; no usage guidance — doesn&#39;t say when (not) to use it; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>notion/notion_query_database</code></td><td class="num">20</td><td class="desc">purpose unclear — description barely restates the tool name; no usage guidance — doesn&#39;t say when (not) to use it; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>notion/notion_retrieve_block</code></td><td class="num">20</td><td class="desc">purpose unclear — description barely restates the tool name; no usage guidance — doesn&#39;t say when (not) to use it; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>notion/notion_retrieve_block_children</code></td><td class="num">20</td><td class="desc">purpose unclear — description barely restates the tool name; no usage guidance — doesn&#39;t say when (not) to use it; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>github/create_issue</code></td><td class="num">25</td><td class="desc">no usage guidance — doesn&#39;t say when (not) to use it; parameters unexplained; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>github/get_issue</code></td><td class="num">25</td><td class="desc">no usage guidance — doesn&#39;t say when (not) to use it; parameters unexplained; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>github/list_commits</code></td><td class="num">25</td><td class="desc">no usage guidance — doesn&#39;t say when (not) to use it; parameters unexplained; return value not described; no limits/constraints stated; no examples</td></tr><tr><td><code>github/list_issues</code></td><td class="num">25</td><td class="desc">no usage guidance — doesn&#39;t say when (not) to use it; parameters unexplained; return value not described; no limits/constraints stated; no examples</td></tr></tbody></table></div>
+
+<footer>Generated by ToolScope. Automated selection evals measure single-turn tool choice only; they are a regression signal, not a guarantee of agent behaviour.</footer>
+</main>
+</body>
+</html>

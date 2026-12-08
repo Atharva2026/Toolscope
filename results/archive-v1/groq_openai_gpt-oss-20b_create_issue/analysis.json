@@ -1,0 +1,578 @@
+{
+  "model": "groq:openai/gpt-oss-20b",
+  "embedder": "tfidf",
+  "pairs": {
+    "n": 63,
+    "spearman_rho": 0.18729542458225779,
+    "spearman_p": 0.14159305033544048,
+    "auc_confused": NaN,
+    "n_confused": 0,
+    "top": [
+      {
+        "target": "github/create_issue",
+        "other": "github/search_issues",
+        "similarity": 0.4824,
+        "confusion": 0.0588,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/create_directory",
+        "similarity": 0.196,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/directory_tree",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/edit_file",
+        "similarity": 0.0635,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/get_file_info",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/list_allowed_directories",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/list_directory",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/list_directory_with_sizes",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/move_file",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/read_media_file",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/read_multiple_files",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/read_text_file",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/search_files",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/write_file",
+        "similarity": 0.1372,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/add_issue_comment",
+        "similarity": 0.2799,
+        "confusion": 0.0,
+        "n": 17
+      }
+    ],
+    "points": [
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/create_directory",
+        "similarity": 0.196,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/directory_tree",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/edit_file",
+        "similarity": 0.0635,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/get_file_info",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/list_allowed_directories",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/list_directory",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/list_directory_with_sizes",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/move_file",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/read_media_file",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/read_multiple_files",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/read_text_file",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/search_files",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "filesystem/write_file",
+        "similarity": 0.1372,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/add_issue_comment",
+        "similarity": 0.2799,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/create_branch",
+        "similarity": 0.5277,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/create_or_update_file",
+        "similarity": 0.4009,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/create_pull_request",
+        "similarity": 0.5309,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/create_pull_request_review",
+        "similarity": 0.2501,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/create_repository",
+        "similarity": 0.6772,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/fork_repository",
+        "similarity": 0.1855,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/get_file_contents",
+        "similarity": 0.1675,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/get_issue",
+        "similarity": 0.5592,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/get_pull_request",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/get_pull_request_comments",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/get_pull_request_files",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/get_pull_request_reviews",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/get_pull_request_status",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/list_commits",
+        "similarity": 0.1481,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/list_issues",
+        "similarity": 0.487,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/list_pull_requests",
+        "similarity": 0.0558,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/merge_pull_request",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/push_files",
+        "similarity": 0.1348,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/search_code",
+        "similarity": 0.1394,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/search_issues",
+        "similarity": 0.4824,
+        "confusion": 0.0588,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/search_repositories",
+        "similarity": 0.2767,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/search_users",
+        "similarity": 0.1151,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/update_issue",
+        "similarity": 0.5164,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "github/update_pull_request_branch",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "linear/linear_add_comment",
+        "similarity": 0.148,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "linear/linear_create_issue",
+        "similarity": 0.3751,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "linear/linear_get_user_issues",
+        "similarity": 0.1726,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "linear/linear_search_issues",
+        "similarity": 0.155,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "linear/linear_update_issue",
+        "similarity": 0.2148,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_append_block_children",
+        "similarity": 0.0355,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_create_comment",
+        "similarity": 0.1713,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_create_database",
+        "similarity": 0.297,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_create_database_item",
+        "similarity": 0.2824,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_delete_block",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_query_database",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_retrieve_block",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_retrieve_block_children",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_retrieve_comments",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_retrieve_page",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_search",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "notion/notion_update_page_properties",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "slack/slack_add_reaction",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "slack/slack_get_channel_history",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "slack/slack_get_thread_replies",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "slack/slack_get_user_profile",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "slack/slack_get_users",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "slack/slack_list_channels",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "slack/slack_post_message",
+        "similarity": 0.0567,
+        "confusion": 0.0,
+        "n": 17
+      },
+      {
+        "target": "github/create_issue",
+        "other": "slack/slack_reply_to_thread",
+        "similarity": 0.0,
+        "confusion": 0.0,
+        "n": 17
+      }
+    ]
+  },
+  "diff": {
+    "n": 1,
+    "spearman_rho": NaN,
+    "spearman_p": NaN,
+    "auc_dropped": NaN,
+    "n_dropped": 0,
+    "rows": [
+      {
+        "tool": "github/create_issue",
+        "max_similarity": 0.3751,
+        "nearest_new": "linear/linear_create_issue",
+        "drop": 0.0588,
+        "regressed": false,
+        "dropped": false
+      }
+    ]
+  }
+}

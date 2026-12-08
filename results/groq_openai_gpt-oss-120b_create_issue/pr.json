@@ -1,0 +1,703 @@
+{
+ "model": "groq:openai/gpt-oss-120b",
+ "catalog_hash": "5a84583cd108683e",
+ "catalog_tools": [
+  "filesystem/create_directory",
+  "filesystem/directory_tree",
+  "filesystem/edit_file",
+  "filesystem/get_file_info",
+  "filesystem/list_allowed_directories",
+  "filesystem/list_directory",
+  "filesystem/list_directory_with_sizes",
+  "filesystem/move_file",
+  "filesystem/read_media_file",
+  "filesystem/read_multiple_files",
+  "filesystem/read_text_file",
+  "filesystem/search_files",
+  "filesystem/write_file",
+  "github/add_issue_comment",
+  "github/create_branch",
+  "github/create_issue",
+  "github/create_or_update_file",
+  "github/create_pull_request",
+  "github/create_pull_request_review",
+  "github/create_repository",
+  "github/fork_repository",
+  "github/get_file_contents",
+  "github/get_issue",
+  "github/get_pull_request",
+  "github/get_pull_request_comments",
+  "github/get_pull_request_files",
+  "github/get_pull_request_reviews",
+  "github/get_pull_request_status",
+  "github/list_commits",
+  "github/list_issues",
+  "github/list_pull_requests",
+  "github/merge_pull_request",
+  "github/push_files",
+  "github/search_code",
+  "github/search_issues",
+  "github/search_repositories",
+  "github/search_users",
+  "github/update_issue",
+  "github/update_pull_request_branch",
+  "linear/linear_add_comment",
+  "linear/linear_create_issue",
+  "linear/linear_get_user_issues",
+  "linear/linear_search_issues",
+  "linear/linear_update_issue",
+  "notion/notion_append_block_children",
+  "notion/notion_create_comment",
+  "notion/notion_create_database",
+  "notion/notion_create_database_item",
+  "notion/notion_delete_block",
+  "notion/notion_query_database",
+  "notion/notion_retrieve_block",
+  "notion/notion_retrieve_block_children",
+  "notion/notion_retrieve_comments",
+  "notion/notion_retrieve_page",
+  "notion/notion_search",
+  "notion/notion_update_page_properties",
+  "slack/slack_add_reaction",
+  "slack/slack_get_channel_history",
+  "slack/slack_get_thread_replies",
+  "slack/slack_get_user_profile",
+  "slack/slack_get_users",
+  "slack/slack_list_channels",
+  "slack/slack_post_message",
+  "slack/slack_reply_to_thread"
+ ],
+ "k": 1,
+ "seed": 0,
+ "prompt_version": "v2",
+ "tasks": [
+  {
+   "id": "gh-ci-01",
+   "query": "Open an issue in acme/storefront: the checkout button is misaligned on mobile Safari.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-02",
+   "query": "File a bug on octo-org/api-gateway titled 'Rate limiter returns 500 instead of 429'.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "octo-org",
+    "repo": "api-gateway"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-03",
+   "query": "Can you log an issue against the torvalds/subsurface repo saying the CSV export drops the last row?",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "torvalds",
+    "repo": "subsurface"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-04",
+   "query": "Raise a GitHub issue in my repo shahlab/notes-app asking for dark mode support.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "shahlab",
+    "repo": "notes-app"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-05",
+   "query": "Please track the flaky login test as a new issue in acme/storefront and label it 'flaky'.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-06",
+   "query": "Report on github that vercel/next.js docs have a broken link on the routing page.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "vercel",
+    "repo": "next.js"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-07",
+   "query": "New issue for pallets/flask: 'Document the new async view behaviour', assign it to davidism.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "pallets",
+    "repo": "flask"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-08",
+   "query": "Something's off with memory usage in acme/worker after the last deploy — write it up as an issue in that repo.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "worker"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-09",
+   "query": "Create a ticket in the GitHub repository acme/infra to rotate the staging TLS certificates before Friday.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "infra"
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-10",
+   "query": "Put a feature request on the issue tracker of psf/requests for HTTP/3 support.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "psf",
+    "repo": "requests"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-11",
+   "query": "Open a bug in the acme/mobile repo on GitHub: push notifications arrive twice on Android 15.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "mobile"
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-12",
+   "query": "We need an issue in microsoft/vscode-python about the test explorer freezing on large suites.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "microsoft",
+    "repo": "vscode-python"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-13",
+   "query": "Add an issue to github repo acme/design-system: Button component lacks focus ring.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "design-system"
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-14",
+   "query": "Make a new issue in tiangolo/fastapi with the title 'Typo in security tutorial step 3'.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "tiangolo",
+    "repo": "fastapi"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-15",
+   "query": "acme/storefront needs an issue: product images 404 on the CDN for SKUs with spaces.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-16",
+   "query": "Write up a bug report for the open source repo encode/httpx: timeouts are ignored with HTTP/2.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "encode",
+    "repo": "httpx"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-17",
+   "query": "Open an issue on GitHub for acme/billing so we remember to migrate off the deprecated Stripe API.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "billing"
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  }
+ ],
+ "samples": [
+  {
+   "task_id": "gh-ci-01",
+   "sample": 0,
+   "seed": 176480521,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "The checkout button appears misaligned when viewing the site on mobile Safari. This affects the user experience and may cause users to miss the checkout option. Please investigate and fix the alignment issue.",
+    "owner": "acme",
+    "repo": "storefront",
+    "title": "Checkout button is misaligned on mobile Safari"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 10,
+   "n_tools": 64,
+   "prompt_tokens": 5073,
+   "latency_ms": 17499.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-02",
+   "sample": 0,
+   "seed": 1284940575,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "octo-org",
+    "repo": "api-gateway",
+    "title": "Rate limiter returns 500 instead of 429"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 21,
+   "n_tools": 64,
+   "prompt_tokens": 5076,
+   "latency_ms": 1534.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-03",
+   "sample": 0,
+   "seed": 1203897099,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "When exporting data to CSV, the last row of the dataset is missing from the generated file. This appears to happen consistently across multiple exports. Please investigate and fix the CSV export functionality.",
+    "owner": "torvalds",
+    "repo": "subsurface",
+    "title": "CSV export drops the last row"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 57,
+   "n_tools": 64,
+   "prompt_tokens": 5076,
+   "latency_ms": 41894.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-04",
+   "sample": 0,
+   "seed": 2203976876,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "Implement dark mode support for the notes app to improve usability in low-light environments.",
+    "owner": "shahlab",
+    "repo": "notes-app",
+    "title": "Add dark mode support"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 53,
+   "n_tools": 64,
+   "prompt_tokens": 5074,
+   "latency_ms": 41791.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-05",
+   "sample": 0,
+   "seed": 2741968568,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "The login test is flaky and intermittently fails. Needs investigation and stabilization.",
+    "labels": [
+     "flaky"
+    ],
+    "owner": "acme",
+    "repo": "storefront",
+    "title": "Flaky login test"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 58,
+   "n_tools": 64,
+   "prompt_tokens": 5076,
+   "latency_ms": 41218.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-06",
+   "sample": 0,
+   "seed": 3233026102,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "The Routing documentation page (https://nextjs.org/docs/routing/introduction) contains a broken link. The link labeled \"Dynamic Routes\" points to a non-existent URL (https://nextjs.org/docs/routing/dynamic-routes) which returns a 404 error. Please update the link to the correct path or fix the target page.",
+    "owner": "vercel",
+    "repo": "next.js",
+    "title": "Broken link on Routing documentation page"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 60,
+   "n_tools": 64,
+   "prompt_tokens": 5073,
+   "latency_ms": 41158.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-07",
+   "sample": 0,
+   "seed": 2828750779,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "assignees": [
+     "davidism"
+    ],
+    "owner": "pallets",
+    "repo": "flask",
+    "title": "Document the new async view behaviour"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 6,
+   "n_tools": 64,
+   "prompt_tokens": 5075,
+   "latency_ms": 42079.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-08",
+   "sample": 0,
+   "seed": 2991556783,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "Observed increased memory usage in the `acme/worker` service after the most recent deployment. The memory consumption is higher than expected and may affect performance. Please investigate the cause and provide a fix or mitigation.",
+    "owner": "acme",
+    "repo": "worker",
+    "title": "Memory usage spike after latest deployment"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 31,
+   "n_tools": 64,
+   "prompt_tokens": 5080,
+   "latency_ms": 40751.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-09",
+   "sample": 0,
+   "seed": 4059200994,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "The staging environment TLS certificates are nearing expiration. Please rotate the certificates before Friday to avoid service disruption. Ensure the new certificates are deployed to all relevant services and update any documentation as needed.",
+    "owner": "acme",
+    "repo": "infra",
+    "title": "Rotate staging TLS certificates before Friday"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 47,
+   "n_tools": 64,
+   "prompt_tokens": 5075,
+   "latency_ms": 41667.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-10",
+   "sample": 0,
+   "seed": 1730284455,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "It would be great to have native HTTP/3 (QUIC) support in the `requests` library. This would enable faster and more secure connections for users, especially on modern browsers and services that support HTTP/3. Please consider adding this feature in a future release.",
+    "owner": "psf",
+    "repo": "requests",
+    "title": "Feature request: Add HTTP/3 support"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 10,
+   "n_tools": 64,
+   "prompt_tokens": 5073,
+   "latency_ms": 41669.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-11",
+   "sample": 0,
+   "seed": 398856882,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "Observed behavior: Push notifications are delivered twice on devices running Android 15. Steps to reproduce: 1. Install the app on Android 15 device. 2. Trigger a push notification. Expected result: Single notification. Actual result: Two identical notifications appear. This may be related to changes in the notification handling APIs in Android 15. Please investigate and fix.",
+    "owner": "acme",
+    "repo": "mobile",
+    "title": "Push notifications arrive twice on Android 15"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 61,
+   "n_tools": 64,
+   "prompt_tokens": 5076,
+   "latency_ms": 42694.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-12",
+   "sample": 0,
+   "seed": 2670363986,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "When running large test suites, the Test Explorer UI becomes unresponsive and appears to freeze. This issue occurs consistently with suites containing many tests (e.g., >500). Steps to reproduce:\n1. Open a Python project with a large number of tests.\n2. Open the Test Explorer view.\n3. Run or discover tests.\n4. Observe that the UI freezes and does not update until the operation completes, making it difficult to interact with the editor.\n\nExpected behavior: The Test Explorer should remain responsive, possibly by loading test results incrementally or providing progress feedback.\n\nEnvironment:\n- VS Code version: (please fill in)\n- Python extension version: (please fill in)\n- OS: (please fill in)\n\nAny additional information or logs would be helpful. Please investigate and consider performance improvements for handling large test suites.",
+    "labels": [
+     "bug",
+     "performance",
+     "test-explorer"
+    ],
+    "owner": "microsoft",
+    "repo": "vscode-python",
+    "title": "Test Explorer freezes on large test suites"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 6,
+   "n_tools": 64,
+   "prompt_tokens": 5072,
+   "latency_ms": 41771.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-13",
+   "sample": 0,
+   "seed": 2311749069,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "",
+    "owner": "acme",
+    "repo": "design-system",
+    "title": "Button component lacks focus ring"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 50,
+   "n_tools": 64,
+   "prompt_tokens": 5071,
+   "latency_ms": 303333.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-14",
+   "sample": 0,
+   "seed": 948268041,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "tiangolo",
+    "repo": "fastapi",
+    "title": "Typo in security tutorial step 3"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 1,
+   "n_tools": 64,
+   "prompt_tokens": 5078,
+   "latency_ms": 42382.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-15",
+   "sample": 0,
+   "seed": 3921907455,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "When product SKUs contain spaces, the generated image URLs on the CDN result in 404 errors. This affects the storefront display for those products. Need to ensure spaces are properly encoded or handled in the image URL generation.",
+    "owner": "acme",
+    "repo": "storefront",
+    "title": "Product images 404 on CDN for SKUs with spaces"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 44,
+   "n_tools": 64,
+   "prompt_tokens": 5075,
+   "latency_ms": 40853.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-16",
+   "sample": 0,
+   "seed": 3126480935,
+   "chosen": "none",
+   "arguments": null,
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 52,
+   "n_tools": 64,
+   "prompt_tokens": 5077,
+   "latency_ms": 43074.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-17",
+   "sample": 0,
+   "seed": 3192360907,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "We need to migrate off the deprecated Stripe API. Please create a plan and assign appropriate resources.",
+    "owner": "acme",
+    "repo": "billing",
+    "title": "Migrate off deprecated Stripe API"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 7,
+   "n_tools": 64,
+   "prompt_tokens": 5076,
+   "latency_ms": 42407.6,
+   "cached": true,
+   "error": null
+  }
+ ],
+ "description_tokens": 1901,
+ "meta": {
+  "strategy": "full",
+  "temperature": 0.0,
+  "cache": {
+   "entries": 68,
+   "hits": 17,
+   "misses": 0
+  },
+  "reused_tasks": []
+ }
+}

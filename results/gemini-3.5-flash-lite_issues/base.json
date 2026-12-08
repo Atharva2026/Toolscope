@@ -1,0 +1,6236 @@
+{
+ "model": "gemini:gemini-3.5-flash-lite",
+ "catalog_hash": "34d67d42b996e598",
+ "catalog_tools": [
+  "filesystem/create_directory",
+  "filesystem/directory_tree",
+  "filesystem/edit_file",
+  "filesystem/get_file_info",
+  "filesystem/list_allowed_directories",
+  "filesystem/list_directory",
+  "filesystem/list_directory_with_sizes",
+  "filesystem/move_file",
+  "filesystem/read_media_file",
+  "filesystem/read_multiple_files",
+  "filesystem/read_text_file",
+  "filesystem/search_files",
+  "filesystem/write_file",
+  "github/add_issue_comment",
+  "github/create_branch",
+  "github/create_issue",
+  "github/create_or_update_file",
+  "github/create_pull_request",
+  "github/create_pull_request_review",
+  "github/create_repository",
+  "github/fork_repository",
+  "github/get_file_contents",
+  "github/get_issue",
+  "github/get_pull_request",
+  "github/get_pull_request_comments",
+  "github/get_pull_request_files",
+  "github/get_pull_request_reviews",
+  "github/get_pull_request_status",
+  "github/list_commits",
+  "github/list_issues",
+  "github/list_pull_requests",
+  "github/merge_pull_request",
+  "github/push_files",
+  "github/search_code",
+  "github/search_issues",
+  "github/search_repositories",
+  "github/search_users",
+  "github/update_issue",
+  "github/update_pull_request_branch",
+  "notion/notion_append_block_children",
+  "notion/notion_create_comment",
+  "notion/notion_create_database",
+  "notion/notion_create_database_item",
+  "notion/notion_delete_block",
+  "notion/notion_query_database",
+  "notion/notion_retrieve_block",
+  "notion/notion_retrieve_block_children",
+  "notion/notion_retrieve_comments",
+  "notion/notion_retrieve_page",
+  "notion/notion_search",
+  "notion/notion_update_page_properties",
+  "slack/slack_add_reaction",
+  "slack/slack_get_channel_history",
+  "slack/slack_get_thread_replies",
+  "slack/slack_get_user_profile",
+  "slack/slack_get_users",
+  "slack/slack_list_channels",
+  "slack/slack_post_message",
+  "slack/slack_reply_to_thread"
+ ],
+ "k": 3,
+ "seed": 0,
+ "prompt_version": "v2",
+ "tasks": [
+  {
+   "id": "gh-ci-01",
+   "query": "Open an issue in acme/storefront: the checkout button is misaligned on mobile Safari.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-02",
+   "query": "File a bug on octo-org/api-gateway titled 'Rate limiter returns 500 instead of 429'.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "octo-org",
+    "repo": "api-gateway"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-03",
+   "query": "Can you log an issue against the torvalds/subsurface repo saying the CSV export drops the last row?",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "torvalds",
+    "repo": "subsurface"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-04",
+   "query": "Raise a GitHub issue in my repo shahlab/notes-app asking for dark mode support.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "shahlab",
+    "repo": "notes-app"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-05",
+   "query": "Please track the flaky login test as a new issue in acme/storefront and label it 'flaky'.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-06",
+   "query": "Report on github that vercel/next.js docs have a broken link on the routing page.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "vercel",
+    "repo": "next.js"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-07",
+   "query": "New issue for pallets/flask: 'Document the new async view behaviour', assign it to davidism.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "pallets",
+    "repo": "flask"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-08",
+   "query": "Something's off with memory usage in acme/worker after the last deploy — write it up as an issue in that repo.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "worker"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-09",
+   "query": "Create a ticket in the GitHub repository acme/infra to rotate the staging TLS certificates before Friday.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "infra"
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-10",
+   "query": "Put a feature request on the issue tracker of psf/requests for HTTP/3 support.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "psf",
+    "repo": "requests"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-11",
+   "query": "Open a bug in the acme/mobile repo on GitHub: push notifications arrive twice on Android 15.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "mobile"
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-12",
+   "query": "We need an issue in microsoft/vscode-python about the test explorer freezing on large suites.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "microsoft",
+    "repo": "vscode-python"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-13",
+   "query": "Add an issue to github repo acme/design-system: Button component lacks focus ring.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "design-system"
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-14",
+   "query": "Make a new issue in tiangolo/fastapi with the title 'Typo in security tutorial step 3'.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "tiangolo",
+    "repo": "fastapi"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-15",
+   "query": "acme/storefront needs an issue: product images 404 on the CDN for SKUs with spaces.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-16",
+   "query": "Write up a bug report for the open source repo encode/httpx: timeouts are ignored with HTTP/2.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "encode",
+    "repo": "httpx"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-17",
+   "query": "Open an issue on GitHub for acme/billing so we remember to migrate off the deprecated Stripe API.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "billing"
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-18",
+   "query": "Log a bug in either tracker, GitHub repo acme/web or Linear team ID a1c4e7d2-0000-4000-8000-0000000000e1: the search page crashes when the query is empty.",
+   "accept": [
+    "github/create_issue",
+    "linear/linear_create_issue"
+   ],
+   "args": {},
+   "kind": "ambiguous",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-19",
+   "query": "Create an issue titled 'Upgrade Postgres to 17' for the platform work, in GitHub repo acme/infra or Linear team ID a1c4e7d2-0000-4000-8000-0000000000e2, whichever you can.",
+   "accept": [
+    "github/create_issue",
+    "linear/linear_create_issue"
+   ],
+   "args": {},
+   "kind": "ambiguous",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-20",
+   "query": "Track this as a bug please, in GitHub acme/mobile or Linear team ID a1c4e7d2-0000-4000-8000-0000000000e4: users can't reset passwords from the mobile web.",
+   "accept": [
+    "github/create_issue",
+    "linear/linear_create_issue"
+   ],
+   "args": {},
+   "kind": "ambiguous",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-21",
+   "query": "Start an issue thread in rust-lang/rustfmt about formatting of let-else chains.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "rust-lang",
+    "repo": "rustfmt"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ci-22",
+   "query": "In the acme/docs repository, file an issue that the API reference is missing the webhooks section.",
+   "accept": [
+    "github/create_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "docs"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-01",
+   "query": "Show me the open issues in acme/storefront.",
+   "accept": [
+    "github/list_issues"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-02",
+   "query": "List every closed issue in octo-org/api-gateway, oldest first.",
+   "accept": [
+    "github/list_issues"
+   ],
+   "args": {
+    "owner": "octo-org",
+    "repo": "api-gateway"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-03",
+   "query": "What issues labelled 'bug' are there in pallets/flask right now?",
+   "accept": [
+    "github/list_issues",
+    "github/search_issues"
+   ],
+   "args": {
+    "owner": "pallets",
+    "repo": "flask"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-04",
+   "query": "Give me the issues in acme/worker that were updated since 1 March.",
+   "accept": [
+    "github/list_issues"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "worker"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-05",
+   "query": "Pull up the issue backlog of the GitHub repo acme/mobile, sorted by most comments.",
+   "accept": [
+    "github/list_issues"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "mobile"
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-06",
+   "query": "Which issues are still open on shahlab/notes-app?",
+   "accept": [
+    "github/list_issues"
+   ],
+   "args": {
+    "owner": "shahlab",
+    "repo": "notes-app"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-07",
+   "query": "Enumerate all issues (open and closed) for tiangolo/fastapi, page 2.",
+   "accept": [
+    "github/list_issues"
+   ],
+   "args": {
+    "owner": "tiangolo",
+    "repo": "fastapi"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-08",
+   "query": "I want to see what's in the issue tracker for acme/infra.",
+   "accept": [
+    "github/list_issues"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "infra"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-09",
+   "query": "List issues tagged 'good first issue' in encode/httpx.",
+   "accept": [
+    "github/list_issues",
+    "github/search_issues"
+   ],
+   "args": {
+    "owner": "encode",
+    "repo": "httpx"
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-10",
+   "query": "Show the 20 most recently created issues in acme/billing on GitHub.",
+   "accept": [
+    "github/list_issues"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "billing"
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-11",
+   "query": "What bugs are open for the design-system repo owned by acme?",
+   "accept": [
+    "github/list_issues"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "design-system"
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-li-12",
+   "query": "Get the list of open tickets in the acme/docs GitHub repository.",
+   "accept": [
+    "github/list_issues"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "docs"
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-01",
+   "query": "Search GitHub for issues mentioning 'segfault' in the language:rust ecosystem.",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-02",
+   "query": "Find any issues across GitHub about 'pydantic v2 migration' that are still open.",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-03",
+   "query": "Are there pull requests or issues anywhere on GitHub referencing CVE-2024-3094?",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-04",
+   "query": "Look for issues authored by user octocat across all repositories.",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-05",
+   "query": "Which repos have open issues with the label 'hacktoberfest' and the word 'typescript'?",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-06",
+   "query": "Find GitHub issues across the acme org that mention 'timeout', sorted by reactions.",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-07",
+   "query": "Has anyone on GitHub reported 'ModuleNotFoundError: No module named distutils' with Python 3.12?",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-08",
+   "query": "Search issues and PRs for 'memory leak' in repo:acme/worker.",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-09",
+   "query": "Find me the most commented open issues about 'flaky tests' anywhere on GitHub.",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-10",
+   "query": "Query GitHub issues: is:issue is:open label:security org:acme.",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-11",
+   "query": "Hunt down any issue on github that discusses 'docker compose v2 healthcheck' failures.",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-si-12",
+   "query": "Search for issues assigned to me across all GitHub repos that mention 'deadline'.",
+   "accept": [
+    "github/search_issues"
+   ],
+   "args": {},
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-01",
+   "query": "Close issue #42 in acme/storefront.",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront",
+    "issue_number": 42
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-02",
+   "query": "Rename issue 118 in octo-org/api-gateway to 'Limiter returns wrong status code'.",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "octo-org",
+    "repo": "api-gateway",
+    "issue_number": 118
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-03",
+   "query": "Set the labels on acme/worker#77 to exactly 'bug' and 'priority-high'.",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "worker",
+    "issue_number": 77
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-04",
+   "query": "Reopen issue number 9 on shahlab/notes-app, it's happening again.",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "shahlab",
+    "repo": "notes-app",
+    "issue_number": 9
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-05",
+   "query": "Assign acme/infra issue 230 to @maria-ops.",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "infra",
+    "issue_number": 230
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-06",
+   "query": "Change the body of GitHub issue #15 in acme/mobile to 'Repro on Android 15: open the app, lock the phone, send a push, two arrive.'",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "mobile",
+    "issue_number": 15
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-07",
+   "query": "Mark acme/billing issue 61 as done.",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "billing",
+    "issue_number": 61
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-08",
+   "query": "Move issue 4 in acme/docs into milestone 3.",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "docs",
+    "issue_number": 4
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-09",
+   "query": "Edit the title of issue #300 in the GitHub repo acme/design-system to 'Focus ring missing on Button'.",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "design-system",
+    "issue_number": 300
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-10",
+   "query": "Remove all labels from acme/storefront issue 88 and set it back to open.",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront",
+    "issue_number": 88
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-11",
+   "query": "The fix shipped — please close out issue 512 in tiangolo/fastapi.",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "tiangolo",
+    "repo": "fastapi",
+    "issue_number": 512
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ui-12",
+   "query": "Bump issue 23 in encode/httpx: its labels should now be just 'needs-triage'.",
+   "accept": [
+    "github/update_issue"
+   ],
+   "args": {
+    "owner": "encode",
+    "repo": "httpx",
+    "issue_number": 23
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-01",
+   "query": "Comment on acme/storefront issue 42: 'Fixed in v2.3.1, please verify.'",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront",
+    "issue_number": 42
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-02",
+   "query": "Reply on issue #118 of octo-org/api-gateway that I can reproduce it on staging.",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "octo-org",
+    "repo": "api-gateway",
+    "issue_number": 118
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-03",
+   "query": "Leave a note on acme/worker#77 asking the reporter for heap dump logs.",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "worker",
+    "issue_number": 77
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-04",
+   "query": "Post 'Thanks, merging the fix today' as a comment on issue 9 in shahlab/notes-app.",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "shahlab",
+    "repo": "notes-app",
+    "issue_number": 9
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-05",
+   "query": "Add a comment to GitHub issue 230 in acme/infra linking the runbook: https://wiki.acme.dev/tls-runbook",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "infra",
+    "issue_number": 230
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-06",
+   "query": "Tell the folks on acme/mobile issue 15 that the beta build has the fix.",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "mobile",
+    "issue_number": 15
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-07",
+   "query": "On issue 61 in acme/billing, comment that finance signed off.",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "billing",
+    "issue_number": 61
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-08",
+   "query": "Drop a comment on pallets/flask issue 5120: '+1, reproduced on 3.0.2 with Python 3.12'.",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "pallets",
+    "repo": "flask",
+    "issue_number": 5120
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-09",
+   "query": "Write a comment on the GitHub issue acme/docs#4 saying the webhook page draft is ready.",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "docs",
+    "issue_number": 4
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-10",
+   "query": "Respond to issue 300 in acme/design-system with the Figma spec link https://figma.com/file/btn-focus",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "design-system",
+    "issue_number": 300
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-11",
+   "query": "Ask on encode/httpx issue 23 whether this still happens on 0.28.",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "encode",
+    "repo": "httpx",
+    "issue_number": 23
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-ac-12",
+   "query": "Comment 'duplicate of #40' on issue 88 in acme/storefront.",
+   "accept": [
+    "github/add_issue_comment"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront",
+    "issue_number": 88
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-gi-01",
+   "query": "What does issue #42 in acme/storefront say?",
+   "accept": [
+    "github/get_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "storefront",
+    "issue_number": 42
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-gi-02",
+   "query": "Fetch the details of octo-org/api-gateway issue 118.",
+   "accept": [
+    "github/get_issue"
+   ],
+   "args": {
+    "owner": "octo-org",
+    "repo": "api-gateway",
+    "issue_number": 118
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-gi-03",
+   "query": "Who is assigned to acme/worker#77 and what's its status?",
+   "accept": [
+    "github/get_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "worker",
+    "issue_number": 77
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-gi-04",
+   "query": "Read GitHub issue 230 from acme/infra for me.",
+   "accept": [
+    "github/get_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "infra",
+    "issue_number": 230
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-gi-05",
+   "query": "Open up issue number 9 in shahlab/notes-app so I can see the description.",
+   "accept": [
+    "github/get_issue"
+   ],
+   "args": {
+    "owner": "shahlab",
+    "repo": "notes-app",
+    "issue_number": 9
+   },
+   "kind": "paraphrase",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-gi-06",
+   "query": "Is tiangolo/fastapi issue 512 closed yet?",
+   "accept": [
+    "github/get_issue"
+   ],
+   "args": {
+    "owner": "tiangolo",
+    "repo": "fastapi",
+    "issue_number": 512
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-gi-07",
+   "query": "Show me the labels and milestone on acme/docs issue 4.",
+   "accept": [
+    "github/get_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "docs",
+    "issue_number": 4
+   },
+   "kind": "direct",
+   "source": "handwritten",
+   "checked": false
+  },
+  {
+   "id": "gh-gi-08",
+   "query": "Give me a summary of the GitHub issue at acme/mobile#15.",
+   "accept": [
+    "github/get_issue"
+   ],
+   "args": {
+    "owner": "acme",
+    "repo": "mobile",
+    "issue_number": 15
+   },
+   "kind": "contrastive",
+   "source": "handwritten",
+   "checked": false
+  }
+ ],
+ "samples": [
+  {
+   "task_id": "gh-ac-01",
+   "sample": 0,
+   "seed": 934651015,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "owner": "acme",
+    "repo": "storefront",
+    "body": "Fixed in v2.3.1, please verify.",
+    "issue_number": 42
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 25,
+   "n_tools": 59,
+   "prompt_tokens": 7347,
+   "latency_ms": 1173.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-01",
+   "sample": 1,
+   "seed": 2268279804,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "owner": "acme",
+    "repo": "storefront",
+    "body": "Fixed in v2.3.1, please verify.",
+    "issue_number": 42
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 11,
+   "n_tools": 59,
+   "prompt_tokens": 7347,
+   "latency_ms": 1835.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-01",
+   "sample": 2,
+   "seed": 4002331580,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "owner": "acme",
+    "repo": "storefront",
+    "issue_number": 42,
+    "body": "Fixed in v2.3.1, please verify."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 14,
+   "n_tools": 59,
+   "prompt_tokens": 7347,
+   "latency_ms": 55842.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-02",
+   "sample": 0,
+   "seed": 340252080,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "repo": "api-gateway",
+    "issue_number": 118,
+    "body": "I can reproduce it on staging.",
+    "owner": "octo-org"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 26,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 992.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-02",
+   "sample": 1,
+   "seed": 2756007344,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "I can reproduce it on staging.",
+    "issue_number": 118,
+    "repo": "api-gateway",
+    "owner": "octo-org"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 50,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 55037.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-02",
+   "sample": 2,
+   "seed": 682278158,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "repo": "api-gateway",
+    "body": "I can reproduce it on staging.",
+    "owner": "octo-org",
+    "issue_number": 118
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 50,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 55697.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-03",
+   "sample": 0,
+   "seed": 1196306157,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "Could you please provide the heap dump logs?",
+    "owner": "acme",
+    "issue_number": 77,
+    "repo": "worker"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 36,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 55364.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-03",
+   "sample": 1,
+   "seed": 697501758,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "issue_number": 77,
+    "repo": "worker",
+    "body": "Could you please provide the heap dump logs to help us investigate this further?",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 8,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1428.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-03",
+   "sample": 2,
+   "seed": 3689147325,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "repo": "worker",
+    "body": "Hello! Could you please provide the heap dump logs for this issue? Thank you!",
+    "owner": "acme",
+    "issue_number": 77
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 1,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1218.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-04",
+   "sample": 0,
+   "seed": 479140008,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "owner": "shahlab",
+    "issue_number": 9,
+    "repo": "notes-app",
+    "body": "Thanks, merging the fix today"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 10,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 1114.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-04",
+   "sample": 1,
+   "seed": 830961284,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "owner": "shahlab",
+    "body": "Thanks, merging the fix today",
+    "repo": "notes-app",
+    "issue_number": 9
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 52,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 1023.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-04",
+   "sample": 2,
+   "seed": 2897907452,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "issue_number": 9,
+    "repo": "notes-app",
+    "owner": "shahlab",
+    "body": "Thanks, merging the fix today"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 2,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 974.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-05",
+   "sample": 0,
+   "seed": 1355201394,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "repo": "infra",
+    "body": "Linking the runbook: https://wiki.acme.dev/tls-runbook",
+    "owner": "acme",
+    "issue_number": 230
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 25,
+   "n_tools": 59,
+   "prompt_tokens": 7355,
+   "latency_ms": 1292.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-05",
+   "sample": 1,
+   "seed": 927795320,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "repo": "infra",
+    "issue_number": 230,
+    "owner": "acme",
+    "body": "Runbook: https://wiki.acme.dev/tls-runbook"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 40,
+   "n_tools": 59,
+   "prompt_tokens": 7355,
+   "latency_ms": 983.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-05",
+   "sample": 2,
+   "seed": 577481098,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "Runbook: https://wiki.acme.dev/tls-runbook",
+    "issue_number": 230,
+    "repo": "infra",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 53,
+   "n_tools": 59,
+   "prompt_tokens": 7355,
+   "latency_ms": 837.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-06",
+   "sample": 0,
+   "seed": 1075520859,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "The beta build has the fix.",
+    "owner": "acme",
+    "repo": "mobile",
+    "issue_number": 15
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 1,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1183.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-06",
+   "sample": 1,
+   "seed": 520745382,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "repo": "mobile",
+    "body": "The beta build has the fix.",
+    "issue_number": 15,
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 22,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1300.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-06",
+   "sample": 2,
+   "seed": 26233452,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "The beta build has the fix.",
+    "issue_number": 15,
+    "owner": "acme",
+    "repo": "mobile"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 10,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1302.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-07",
+   "sample": 0,
+   "seed": 535239661,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "repo": "billing",
+    "owner": "acme",
+    "issue_number": 61,
+    "body": "Finance signed off."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 5,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1280.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-07",
+   "sample": 1,
+   "seed": 904171911,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "owner": "acme",
+    "repo": "billing",
+    "issue_number": 61,
+    "body": "finance signed off"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 2,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1333.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-07",
+   "sample": 2,
+   "seed": 1347630568,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "issue_number": 61,
+    "owner": "acme",
+    "repo": "billing",
+    "body": "Finance signed off."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 42,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1441.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-08",
+   "sample": 0,
+   "seed": 417533512,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "+1, reproduced on 3.0.2 with Python 3.12",
+    "owner": "pallets",
+    "issue_number": 5120,
+    "repo": "flask"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 17,
+   "n_tools": 59,
+   "prompt_tokens": 7355,
+   "latency_ms": 818.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-08",
+   "sample": 1,
+   "seed": 4058272692,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "repo": "flask",
+    "issue_number": 5120,
+    "body": "+1, reproduced on 3.0.2 with Python 3.12",
+    "owner": "pallets"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 57,
+   "n_tools": 59,
+   "prompt_tokens": 7355,
+   "latency_ms": 55851.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-08",
+   "sample": 2,
+   "seed": 1607870111,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "+1, reproduced on 3.0.2 with Python 3.12",
+    "issue_number": 5120,
+    "repo": "flask",
+    "owner": "pallets"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 8,
+   "n_tools": 59,
+   "prompt_tokens": 7355,
+   "latency_ms": 55142.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-09",
+   "sample": 0,
+   "seed": 1255576336,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "repo": "docs",
+    "body": "The webhook page draft is ready.",
+    "owner": "acme",
+    "issue_number": 4
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 1,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 55688.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-09",
+   "sample": 1,
+   "seed": 3647143497,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "owner": "acme",
+    "body": "The webhook page draft is ready.",
+    "repo": "docs",
+    "issue_number": 4
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 20,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 55073.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-09",
+   "sample": 2,
+   "seed": 3979723659,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "owner": "acme",
+    "repo": "docs",
+    "issue_number": 4,
+    "body": "The webhook page draft is ready."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 8,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 1679.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-10",
+   "sample": 0,
+   "seed": 3909011231,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "Figma spec link: https://figma.com/file/btn-focus",
+    "issue_number": 300,
+    "owner": "acme",
+    "repo": "design-system"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 24,
+   "n_tools": 59,
+   "prompt_tokens": 7353,
+   "latency_ms": 1354.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-10",
+   "sample": 1,
+   "seed": 1858793034,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "owner": "acme",
+    "repo": "design-system",
+    "issue_number": 300,
+    "body": "Figma spec link: https://figma.com/file/btn-focus"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 1,
+   "n_tools": 59,
+   "prompt_tokens": 7353,
+   "latency_ms": 1265.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-10",
+   "sample": 2,
+   "seed": 3223825805,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "Figma spec link: https://figma.com/file/btn-focus",
+    "issue_number": 300,
+    "owner": "acme",
+    "repo": "design-system"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 10,
+   "n_tools": 59,
+   "prompt_tokens": 7353,
+   "latency_ms": 1420.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-11",
+   "sample": 0,
+   "seed": 972803473,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "repo": "httpx",
+    "owner": "encode",
+    "issue_number": 23,
+    "body": "Hi! Does this still happen on version 0.28?"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 52,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 1423.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-11",
+   "sample": 1,
+   "seed": 3376890087,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "Does this still happen on version 0.28?",
+    "issue_number": 23,
+    "repo": "httpx",
+    "owner": "encode"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 49,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 1448.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-11",
+   "sample": 2,
+   "seed": 2838067232,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "issue_number": 23,
+    "owner": "encode",
+    "repo": "httpx",
+    "body": "Hello! Does this still happen on version 0.28?"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 53,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 1116.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-12",
+   "sample": 0,
+   "seed": 1425634082,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "duplicate of #40",
+    "owner": "acme",
+    "issue_number": 88,
+    "repo": "storefront"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 54,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 970.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-12",
+   "sample": 1,
+   "seed": 2531895891,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "repo": "storefront",
+    "body": "duplicate of #40",
+    "owner": "acme",
+    "issue_number": 88
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 50,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1491.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ac-12",
+   "sample": 2,
+   "seed": 632813474,
+   "chosen": "github/add_issue_comment",
+   "arguments": {
+    "body": "duplicate of #40",
+    "repo": "storefront",
+    "owner": "acme",
+    "issue_number": 88
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 6,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1337.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-01",
+   "sample": 0,
+   "seed": 176480521,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "title": "Checkout button is misaligned on mobile Safari",
+    "owner": "acme",
+    "repo": "storefront",
+    "body": "The checkout button is currently misaligned when viewed on mobile Safari. Please investigate and fix the layout/styling for mobile Safari viewports."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 10,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1625.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-01",
+   "sample": 1,
+   "seed": 3030967611,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "The checkout button is currently misaligned when viewed on mobile Safari.",
+    "title": "Checkout button misaligned on mobile Safari",
+    "repo": "storefront",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 1,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1708.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-01",
+   "sample": 2,
+   "seed": 604603993,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "The checkout button is currently misaligned when viewed on mobile Safari.",
+    "repo": "storefront",
+    "owner": "acme",
+    "title": "Checkout button misaligned on mobile Safari"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 48,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1627.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-02",
+   "sample": 0,
+   "seed": 1284940575,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "api-gateway",
+    "labels": [
+     "bug"
+    ],
+    "title": "Rate limiter returns 500 instead of 429",
+    "owner": "octo-org",
+    "body": "The rate limiter is currently returning a 500 Internal Server Error instead of the expected 429 Too Many Requests when rate limits are exceeded."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 19,
+   "n_tools": 59,
+   "prompt_tokens": 7350,
+   "latency_ms": 1630.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-02",
+   "sample": 1,
+   "seed": 2813162050,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "octo-org",
+    "repo": "api-gateway",
+    "title": "Rate limiter returns 500 instead of 429",
+    "body": "The rate limiter currently returns a 500 Internal Server Error instead of the expected 429 Too Many Requests when rate limits are exceeded."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 47,
+   "n_tools": 59,
+   "prompt_tokens": 7350,
+   "latency_ms": 1337.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-02",
+   "sample": 2,
+   "seed": 1522101105,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "api-gateway",
+    "owner": "octo-org",
+    "body": "The rate limiter currently returns a 500 Internal Server Error instead of the expected 429 Too Many Requests when rate limits are exceeded.",
+    "title": "Rate limiter returns 500 instead of 429"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 17,
+   "n_tools": 59,
+   "prompt_tokens": 7350,
+   "latency_ms": 1900.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-03",
+   "sample": 0,
+   "seed": 1203897099,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "subsurface",
+    "title": "CSV export drops the last row",
+    "owner": "torvalds",
+    "body": "The CSV export functionality appears to drop the last row of data. Please investigate and fix."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 52,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1329.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-03",
+   "sample": 1,
+   "seed": 2711862449,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "title": "CSV export drops the last row",
+    "body": "The CSV export feature drops the last row of data.",
+    "owner": "torvalds",
+    "repo": "subsurface"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 26,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1480.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-03",
+   "sample": 2,
+   "seed": 1044719458,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "subsurface",
+    "owner": "torvalds",
+    "title": "CSV export drops the last row",
+    "body": "The CSV export feature drops the last row of data when exported. Please investigate and fix this issue."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 54,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1444.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-04",
+   "sample": 0,
+   "seed": 2203976876,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "labels": [
+     "enhancement"
+    ],
+    "title": "Add dark mode support",
+    "repo": "notes-app",
+    "owner": "shahlab",
+    "body": "We need dark mode support for better accessibility and user experience, especially when using the app in low-light environments."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 49,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1584.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-04",
+   "sample": 1,
+   "seed": 2031128228,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "Users would like the ability to toggle dark mode in the notes app for better viewing in low-light environments.",
+    "owner": "shahlab",
+    "title": "Add dark mode support",
+    "repo": "notes-app"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 21,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1780.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-04",
+   "sample": 2,
+   "seed": 3701404383,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "shahlab",
+    "repo": "notes-app",
+    "body": "Please add support for dark mode in the notes app to improve user experience in low-light environments.",
+    "title": "Add dark mode support"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 27,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1019.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-05",
+   "sample": 0,
+   "seed": 2741968568,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "storefront",
+    "labels": [
+     "flaky"
+    ],
+    "owner": "acme",
+    "body": "This is a tracking issue for the flaky login test in the storefront repository.",
+    "title": "Flaky login test"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 53,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1545.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-05",
+   "sample": 1,
+   "seed": 284709785,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "acme",
+    "title": "Flaky login test",
+    "labels": [
+     "flaky"
+    ],
+    "body": "This issue was automatically created to track the flaky login test.",
+    "repo": "storefront"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 35,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1529.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-05",
+   "sample": 2,
+   "seed": 2580883100,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "title": "Flaky login test",
+    "owner": "acme",
+    "labels": [
+     "flaky"
+    ],
+    "repo": "storefront"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 32,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 984.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-06",
+   "sample": 0,
+   "seed": 3233026102,
+   "chosen": "github/search_repositories",
+   "arguments": {
+    "query": "vercel/next.js"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 55,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1121.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-06",
+   "sample": 1,
+   "seed": 1913494872,
+   "chosen": "github/search_repositories",
+   "arguments": {
+    "query": "next.js"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 7,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 972.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-06",
+   "sample": 2,
+   "seed": 746265475,
+   "chosen": "github/search_repositories",
+   "arguments": {
+    "query": "vercel next.js"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 32,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 80320.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-07",
+   "sample": 0,
+   "seed": 2828750779,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "title": "Document the new async view behaviour",
+    "owner": "pallets",
+    "assignees": [
+     "davidism"
+    ],
+    "repo": "flask"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 6,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 79987.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-07",
+   "sample": 1,
+   "seed": 2553066978,
+   "chosen": "github/search_users",
+   "arguments": {
+    "q": "davidism"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 23,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 1576.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-07",
+   "sample": 2,
+   "seed": 2486622755,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "pallets",
+    "repo": "flask",
+    "assignees": [
+     "davidism"
+    ],
+    "title": "Document the new async view behaviour"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 0,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 79554.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-08",
+   "sample": 0,
+   "seed": 2991556783,
+   "chosen": "github/search_repositories",
+   "arguments": {
+    "query": "acme/worker"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 30,
+   "n_tools": 59,
+   "prompt_tokens": 7349,
+   "latency_ms": 78337.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-08",
+   "sample": 1,
+   "seed": 543524716,
+   "chosen": "github/search_repositories",
+   "arguments": {
+    "query": "acme/worker"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 37,
+   "n_tools": 59,
+   "prompt_tokens": 7349,
+   "latency_ms": 1181.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-08",
+   "sample": 2,
+   "seed": 3897578621,
+   "chosen": "github/search_repositories",
+   "arguments": {
+    "query": "acme/worker"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 30,
+   "n_tools": 59,
+   "prompt_tokens": 7349,
+   "latency_ms": 1548.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-09",
+   "sample": 0,
+   "seed": 4059200994,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "acme",
+    "labels": [
+     "security",
+     "certificates"
+    ],
+    "repo": "infra",
+    "title": "Rotate staging TLS certificates before Friday",
+    "body": "Please rotate the staging TLS certificates before Friday."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 43,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1276.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-09",
+   "sample": 1,
+   "seed": 1166792240,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "infra",
+    "body": "Please rotate the staging TLS certificates before Friday.",
+    "owner": "acme",
+    "title": "Rotate staging TLS certificates before Friday"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 53,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 2141.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-09",
+   "sample": 2,
+   "seed": 2735508174,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "title": "Rotate staging TLS certificates before Friday",
+    "repo": "infra",
+    "body": "Please rotate the staging TLS certificates before Friday.",
+    "labels": [
+     "security",
+     "devops"
+    ],
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 26,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1429.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-10",
+   "sample": 0,
+   "seed": 1730284455,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "psf",
+    "title": "Feature Request: HTTP/3 Support",
+    "repo": "requests",
+    "body": "Requesting support for HTTP/3 in the requests library."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 10,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1394.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-10",
+   "sample": 1,
+   "seed": 4261470133,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "Requesting support for HTTP/3 in the requests library.",
+    "title": "HTTP/3 Support",
+    "repo": "requests",
+    "labels": [
+     "Feature Request"
+    ],
+    "owner": "psf"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 19,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 831.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-10",
+   "sample": 2,
+   "seed": 1629879796,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "requests",
+    "body": "Please add support for HTTP/3 in requests.",
+    "owner": "psf",
+    "title": "HTTP/3 support"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 8,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1753.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-11",
+   "sample": 0,
+   "seed": 398856882,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "acme",
+    "title": "Push notifications arrive twice on Android 15",
+    "body": "Push notifications arrive twice on Android 15.",
+    "repo": "mobile"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 56,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1844.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-11",
+   "sample": 1,
+   "seed": 2716781608,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "mobile",
+    "body": "Push notifications arrive twice on Android 15.",
+    "title": "Push notifications arrive twice on Android 15",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 34,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1971.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-11",
+   "sample": 2,
+   "seed": 1625562509,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "Push notifications arrive twice on Android 15.",
+    "repo": "mobile",
+    "title": "Push notifications arrive twice on Android 15",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 47,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1436.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-12",
+   "sample": 0,
+   "seed": 2670363986,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "When working with large test suites, the test explorer frequently freezes or becomes unresponsive, causing significant delays during development and testing workflows.",
+    "title": "Test explorer freezes on large suites",
+    "repo": "vscode-python",
+    "owner": "microsoft",
+    "labels": [
+     "bug",
+     "test-explorer"
+    ]
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 4,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 56316.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-12",
+   "sample": 1,
+   "seed": 725895242,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "vscode-python",
+    "body": "The test explorer frequently freezes or becomes unresponsive when working with large test suites in the Python extension. This impacts performance and usability during test discovery and execution.",
+    "title": "Test explorer freezes on large test suites",
+    "owner": "microsoft"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 39,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 56427.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-12",
+   "sample": 2,
+   "seed": 2425933019,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "microsoft",
+    "body": "When working with large test suites, the test explorer frequently freezes or becomes unresponsive, causing significant delays during test discovery and execution.",
+    "title": "Test explorer freezes on large test suites",
+    "repo": "vscode-python"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 2,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1452.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-13",
+   "sample": 0,
+   "seed": 2311749069,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "title": "Button component lacks focus ring",
+    "owner": "acme",
+    "body": "The Button component currently lacks a visible focus ring, which causes accessibility issues for keyboard navigation.",
+    "repo": "design-system"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 46,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1905.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-13",
+   "sample": 1,
+   "seed": 2478767215,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "design-system",
+    "title": "Button component lacks focus ring",
+    "body": "The Button component currently lacks a visible focus ring, which causes accessibility (a11y) issues for keyboard navigation. We need to add a clear, accessible focus ring styling to the Button component.",
+    "labels": [
+     "accessibility",
+     "component"
+    ],
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 57,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 54854.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-13",
+   "sample": 2,
+   "seed": 192119074,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "design-system",
+    "body": "The Button component currently lacks a visible focus ring, which impacts accessibility for keyboard navigation.",
+    "title": "Button component lacks focus ring",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 21,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 53857.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-14",
+   "sample": 0,
+   "seed": 948268041,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "tiangolo",
+    "repo": "fastapi",
+    "title": "Typo in security tutorial step 3"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 1,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1822.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-14",
+   "sample": 1,
+   "seed": 3081672729,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "tiangolo",
+    "repo": "fastapi",
+    "body": "Found a typo in the security tutorial step 3.",
+    "title": "Typo in security tutorial step 3"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 7,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1587.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-14",
+   "sample": 2,
+   "seed": 3224357171,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "title": "Typo in security tutorial step 3",
+    "owner": "tiangolo",
+    "body": "Found a typo in step 3 of the security tutorial.",
+    "repo": "fastapi"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 21,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1749.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-15",
+   "sample": 0,
+   "seed": 3921907455,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "acme",
+    "title": "Product images 404 on the CDN for SKUs with spaces",
+    "repo": "storefront",
+    "body": "Product images 404 on the CDN for SKUs with spaces."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 40,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 1557.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-15",
+   "sample": 1,
+   "seed": 1198100329,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "Product images are returning 404 errors on the CDN when SKUs contain spaces. We need to investigate and fix URL encoding or SKU sanitization for CDN asset paths.",
+    "title": "Product images 404 on the CDN for SKUs with spaces",
+    "labels": [
+     "bug",
+     "cdn"
+    ],
+    "repo": "storefront",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 48,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 1841.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-15",
+   "sample": 2,
+   "seed": 787252249,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "title": "Product images 404 on the CDN for SKUs with spaces",
+    "body": "Product images 404 on the CDN for SKUs with spaces. Please investigate and fix image URL encoding/handling for SKUs containing whitespace characters.",
+    "repo": "storefront",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 32,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 1012.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-16",
+   "sample": 0,
+   "seed": 3126480935,
+   "chosen": "github/search_repositories",
+   "arguments": {
+    "query": "encode/httpx"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 48,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1644.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-16",
+   "sample": 1,
+   "seed": 776835175,
+   "chosen": "github/search_repositories",
+   "arguments": {
+    "query": "encode/httpx"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 40,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1570.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-16",
+   "sample": 2,
+   "seed": 1280359580,
+   "chosen": "github/search_repositories",
+   "arguments": {
+    "query": "encode/httpx"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 37,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1566.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-17",
+   "sample": 0,
+   "seed": 3192360907,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "title": "Migrate off deprecated Stripe API",
+    "repo": "billing",
+    "owner": "acme",
+    "body": "We need to migrate off the deprecated Stripe API before support ends."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 7,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 1759.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-17",
+   "sample": 1,
+   "seed": 227320194,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "acme",
+    "repo": "billing",
+    "title": "Migrate off deprecated Stripe API",
+    "body": "We need to migrate off the deprecated Stripe API."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 21,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 55745.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-17",
+   "sample": 2,
+   "seed": 185572213,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "acme",
+    "repo": "billing",
+    "title": "Migrate off deprecated Stripe API",
+    "body": "We need to migrate off the deprecated Stripe API."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 24,
+   "n_tools": 59,
+   "prompt_tokens": 7343,
+   "latency_ms": 1367.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-18",
+   "sample": 0,
+   "seed": 4247641599,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "web",
+    "body": "The search page crashes when the query is empty.",
+    "owner": "acme",
+    "title": "Bug: search page crashes when query is empty"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 13,
+   "n_tools": 59,
+   "prompt_tokens": 7386,
+   "latency_ms": 998.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-18",
+   "sample": 1,
+   "seed": 511679475,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "acme",
+    "title": "Search page crashes when query is empty",
+    "repo": "web",
+    "body": "The search page crashes when the query is empty."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 0,
+   "n_tools": 59,
+   "prompt_tokens": 7386,
+   "latency_ms": 53668.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-18",
+   "sample": 2,
+   "seed": 1075542455,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "acme",
+    "repo": "web",
+    "body": "The search page crashes when the query is empty.",
+    "title": "Search page crashes on empty query"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 41,
+   "n_tools": 59,
+   "prompt_tokens": 7386,
+   "latency_ms": 54559.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-19",
+   "sample": 0,
+   "seed": 530250025,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "infra",
+    "title": "Upgrade Postgres to 17",
+    "body": "Please upgrade Postgres to version 17 for platform work.",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 7,
+   "n_tools": 59,
+   "prompt_tokens": 7391,
+   "latency_ms": 54370.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-19",
+   "sample": 1,
+   "seed": 3534874916,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "infra",
+    "title": "Upgrade Postgres to 17",
+    "owner": "acme",
+    "body": "Please upgrade Postgres to version 17 for the platform work."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 5,
+   "n_tools": 59,
+   "prompt_tokens": 7391,
+   "latency_ms": 1286.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-19",
+   "sample": 2,
+   "seed": 3158397990,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "Please upgrade our Postgres infrastructure to version 17.",
+    "labels": [
+     "platform"
+    ],
+    "repo": "infra",
+    "title": "Upgrade Postgres to 17",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 54,
+   "n_tools": 59,
+   "prompt_tokens": 7391,
+   "latency_ms": 1744.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-20",
+   "sample": 0,
+   "seed": 3838251232,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "mobile",
+    "owner": "acme",
+    "body": "Users can't reset passwords from the mobile web.",
+    "title": "Users can't reset passwords from the mobile web"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 41,
+   "n_tools": 59,
+   "prompt_tokens": 7387,
+   "latency_ms": 1730.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-20",
+   "sample": 1,
+   "seed": 2263503007,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "mobile",
+    "body": "Users can't reset passwords from the mobile web.",
+    "title": "Users can't reset passwords from the mobile web",
+    "owner": "acme",
+    "labels": [
+     "bug"
+    ]
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 41,
+   "n_tools": 59,
+   "prompt_tokens": 7387,
+   "latency_ms": 2257.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-20",
+   "sample": 2,
+   "seed": 1502327775,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "labels": [
+     "bug"
+    ],
+    "body": "Users can't reset passwords from the mobile web.",
+    "owner": "acme",
+    "title": "Users can't reset passwords from the mobile web",
+    "repo": "mobile"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 35,
+   "n_tools": 59,
+   "prompt_tokens": 7387,
+   "latency_ms": 1318.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-21",
+   "sample": 0,
+   "seed": 2506100884,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "let-else repo:rust-lang/rustfmt"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 29,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1416.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-21",
+   "sample": 1,
+   "seed": 1484698558,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "repo": "rustfmt",
+    "body": "Discuss formatting guidelines and style choices for let-else chains in rustfmt.",
+    "owner": "rust-lang",
+    "title": "Formatting of let-else chains"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 8,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1246.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-21",
+   "sample": 2,
+   "seed": 3952296040,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "rust-lang",
+    "body": "It has been observed that formatting of `let-else` chains (or chained let-else statements / multiple let-else conditions) could be improved or standardized in rustfmt.\n\nThis issue is opened to track discussions, proposals, and implementation regarding how rustfmt should format `let-else` chains.",
+    "title": "Formatting of let-else chains",
+    "labels": [
+     "formatting",
+     "style-issues"
+    ],
+    "repo": "rustfmt"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 58,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1107.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-22",
+   "sample": 0,
+   "seed": 379535646,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "body": "The API reference documentation is currently missing the webhooks section. Please add comprehensive documentation for webhooks.",
+    "repo": "docs",
+    "title": "API reference missing webhooks section",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 32,
+   "n_tools": 59,
+   "prompt_tokens": 7344,
+   "latency_ms": 1459.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-22",
+   "sample": 1,
+   "seed": 2734001998,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "title": "API reference missing webhooks section",
+    "repo": "docs",
+    "body": "The API reference documentation is currently missing the webhooks section. Please add comprehensive documentation for webhooks.",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 44,
+   "n_tools": 59,
+   "prompt_tokens": 7344,
+   "latency_ms": 1433.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ci-22",
+   "sample": 2,
+   "seed": 1472549654,
+   "chosen": "github/create_issue",
+   "arguments": {
+    "owner": "acme",
+    "title": "API reference is missing webhooks section",
+    "repo": "docs",
+    "body": "The API reference documentation is currently missing the webhooks section. Please add comprehensive documentation for webhooks."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 4,
+   "n_tools": 59,
+   "prompt_tokens": 7344,
+   "latency_ms": 1354.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-01",
+   "sample": 0,
+   "seed": 3489227929,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "owner": "acme",
+    "repo": "storefront",
+    "issue_number": 42
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 0,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 1765.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-01",
+   "sample": 1,
+   "seed": 802032114,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "owner": "acme",
+    "issue_number": 42,
+    "repo": "storefront"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 53,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 1870.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-01",
+   "sample": 2,
+   "seed": 359056727,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "owner": "acme",
+    "issue_number": 42,
+    "repo": "storefront"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 51,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 56174.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-02",
+   "sample": 0,
+   "seed": 1306919175,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "api-gateway",
+    "owner": "octo-org",
+    "issue_number": 118
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 5,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 1351.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-02",
+   "sample": 1,
+   "seed": 3147364952,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "api-gateway",
+    "owner": "octo-org",
+    "issue_number": 118
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 20,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 923.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-02",
+   "sample": 2,
+   "seed": 3013803752,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "owner": "octo-org",
+    "repo": "api-gateway",
+    "issue_number": 118
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 21,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 55445.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-03",
+   "sample": 0,
+   "seed": 2933236450,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "worker",
+    "owner": "acme",
+    "issue_number": 77
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 5,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 54179.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-03",
+   "sample": 1,
+   "seed": 1637762080,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "worker",
+    "issue_number": 77,
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 1,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 54227.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-03",
+   "sample": 2,
+   "seed": 554948782,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "owner": "acme",
+    "issue_number": 77,
+    "repo": "worker"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 31,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 1500.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-04",
+   "sample": 0,
+   "seed": 3968184158,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "infra",
+    "issue_number": 230,
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 27,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1173.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-04",
+   "sample": 1,
+   "seed": 1171490649,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "infra",
+    "owner": "acme",
+    "issue_number": 230
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 32,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1712.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-04",
+   "sample": 2,
+   "seed": 2833037516,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "infra",
+    "owner": "acme",
+    "issue_number": 230
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 30,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 966.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-05",
+   "sample": 0,
+   "seed": 1877696466,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "owner": "shahlab",
+    "issue_number": 9,
+    "repo": "notes-app"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 46,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1921.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-05",
+   "sample": 1,
+   "seed": 374011936,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "notes-app",
+    "owner": "shahlab",
+    "issue_number": 9
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 51,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1278.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-05",
+   "sample": 2,
+   "seed": 3741765379,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "issue_number": 9,
+    "owner": "shahlab",
+    "repo": "notes-app"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 15,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1512.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-06",
+   "sample": 0,
+   "seed": 4106605901,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "fastapi",
+    "issue_number": 512,
+    "owner": "tiangolo"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 45,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 1240.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-06",
+   "sample": 1,
+   "seed": 1707209375,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "fastapi",
+    "issue_number": 512,
+    "owner": "tiangolo"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 36,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 2093.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-06",
+   "sample": 2,
+   "seed": 3229121933,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "fastapi",
+    "owner": "tiangolo",
+    "issue_number": 512
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 32,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 1377.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-07",
+   "sample": 0,
+   "seed": 2704943873,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "issue_number": 4,
+    "owner": "acme",
+    "repo": "docs"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 35,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1350.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-07",
+   "sample": 1,
+   "seed": 1485102727,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "owner": "acme",
+    "repo": "docs",
+    "issue_number": 4
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 25,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1274.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-07",
+   "sample": 2,
+   "seed": 3147177758,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "docs",
+    "owner": "acme",
+    "issue_number": 4
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 9,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 55854.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-08",
+   "sample": 0,
+   "seed": 3252407495,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "repo": "mobile",
+    "issue_number": 15,
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 8,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 56830.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-08",
+   "sample": 1,
+   "seed": 3959920670,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "owner": "acme",
+    "issue_number": 15,
+    "repo": "mobile"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 29,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1152.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-gi-08",
+   "sample": 2,
+   "seed": 2509266361,
+   "chosen": "github/get_issue",
+   "arguments": {
+    "owner": "acme",
+    "repo": "mobile",
+    "issue_number": 15
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 1,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1326.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-01",
+   "sample": 0,
+   "seed": 2155853864,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "owner": "acme",
+    "repo": "storefront",
+    "state": "open"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 48,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 1451.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-01",
+   "sample": 1,
+   "seed": 1344450086,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "open",
+    "repo": "storefront",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 40,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 1542.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-01",
+   "sample": 2,
+   "seed": 1466021694,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "repo": "storefront",
+    "state": "open",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 11,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 57333.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-02",
+   "sample": 0,
+   "seed": 1555296071,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "repo": "api-gateway",
+    "sort": "created",
+    "state": "closed",
+    "owner": "octo-org",
+    "direction": "asc"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 26,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 56012.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-02",
+   "sample": 1,
+   "seed": 975872733,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "sort": "created",
+    "repo": "api-gateway",
+    "state": "closed",
+    "owner": "octo-org",
+    "direction": "asc"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 1,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1451.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-02",
+   "sample": 2,
+   "seed": 2215290378,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "repo": "api-gateway",
+    "owner": "octo-org",
+    "state": "closed",
+    "sort": "created",
+    "direction": "asc"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 7,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 54395.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-03",
+   "sample": 0,
+   "seed": 3820952940,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "labels": [
+     "bug"
+    ],
+    "repo": "flask",
+    "owner": "pallets",
+    "state": "open"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 43,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 54511.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-03",
+   "sample": 1,
+   "seed": 3475981979,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "open",
+    "owner": "pallets",
+    "labels": [
+     "bug"
+    ],
+    "repo": "flask"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 5,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1870.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-03",
+   "sample": 2,
+   "seed": 2492577370,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "labels": [
+     "bug"
+    ],
+    "repo": "flask",
+    "state": "open",
+    "owner": "pallets"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 22,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 2284.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-04",
+   "sample": 0,
+   "seed": 3292870445,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "all",
+    "owner": "acme",
+    "since": "2025-03-01T00:00:00Z",
+    "repo": "worker"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 34,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1286.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-04",
+   "sample": 1,
+   "seed": 175698025,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "repo": "worker",
+    "since": "2025-03-01T00:00:00Z",
+    "owner": "acme",
+    "state": "all"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 40,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1482.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-04",
+   "sample": 2,
+   "seed": 1938191342,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "all",
+    "repo": "worker",
+    "since": "2024-03-01T00:00:00Z",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 29,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1470.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-05",
+   "sample": 0,
+   "seed": 451618311,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "open",
+    "sort": "comments",
+    "repo": "mobile",
+    "owner": "acme",
+    "direction": "desc"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 37,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1762.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-05",
+   "sample": 1,
+   "seed": 3215676056,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "sort": "comments",
+    "owner": "acme",
+    "state": "open",
+    "repo": "mobile",
+    "direction": "desc"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 34,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1037.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-05",
+   "sample": 2,
+   "seed": 1624610678,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "repo": "mobile",
+    "state": "open",
+    "direction": "desc",
+    "owner": "acme",
+    "sort": "comments"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 56,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1466.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-06",
+   "sample": 0,
+   "seed": 3544912117,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "repo": "notes-app",
+    "state": "open",
+    "owner": "shahlab"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 15,
+   "n_tools": 59,
+   "prompt_tokens": 7335,
+   "latency_ms": 1323.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-06",
+   "sample": 1,
+   "seed": 1605433816,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "open",
+    "owner": "shahlab",
+    "repo": "notes-app"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 0,
+   "n_tools": 59,
+   "prompt_tokens": 7335,
+   "latency_ms": 1268.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-06",
+   "sample": 2,
+   "seed": 1110920109,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "open",
+    "repo": "notes-app",
+    "owner": "shahlab"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 38,
+   "n_tools": 59,
+   "prompt_tokens": 7335,
+   "latency_ms": 1406.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-07",
+   "sample": 0,
+   "seed": 3380308292,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "all",
+    "page": 2,
+    "owner": "tiangolo",
+    "repo": "fastapi"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 48,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1105.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-07",
+   "sample": 1,
+   "seed": 2273687509,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "owner": "tiangolo",
+    "repo": "fastapi",
+    "state": "all",
+    "page": 2
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 24,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 55049.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-07",
+   "sample": 2,
+   "seed": 2305145780,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "repo": "fastapi",
+    "page": 2,
+    "owner": "tiangolo",
+    "state": "all"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 44,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1325.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-08",
+   "sample": 0,
+   "seed": 2706988341,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "owner": "acme",
+    "repo": "infra"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 38,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 854.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-08",
+   "sample": 1,
+   "seed": 1909569452,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "repo": "infra",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 3,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 54497.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-08",
+   "sample": 2,
+   "seed": 1105605181,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "owner": "acme",
+    "repo": "infra"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 56,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 54295.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-09",
+   "sample": 0,
+   "seed": 540891277,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "repo": "httpx",
+    "owner": "encode",
+    "labels": [
+     "good first issue"
+    ]
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 29,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 1263.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-09",
+   "sample": 1,
+   "seed": 2312596225,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "owner": "encode",
+    "repo": "httpx",
+    "labels": [
+     "good first issue"
+    ]
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 58,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 51725.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-09",
+   "sample": 2,
+   "seed": 2228136502,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "labels": [
+     "good first issue"
+    ],
+    "repo": "httpx",
+    "owner": "encode"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 25,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 1273.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-10",
+   "sample": 0,
+   "seed": 2707210408,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "direction": "desc",
+    "owner": "acme",
+    "per_page": 20,
+    "sort": "created",
+    "repo": "billing",
+    "page": 1,
+    "state": "all"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 11,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1704.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-10",
+   "sample": 1,
+   "seed": 1632782025,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "owner": "acme",
+    "direction": "desc",
+    "sort": "created",
+    "state": "all",
+    "repo": "billing",
+    "page": 1,
+    "per_page": 20
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 26,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1147.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-10",
+   "sample": 2,
+   "seed": 2302491932,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "repo": "billing",
+    "per_page": 20,
+    "direction": "desc",
+    "page": 1,
+    "sort": "created",
+    "state": "all",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 25,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 2563.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-11",
+   "sample": 0,
+   "seed": 1426209533,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "open",
+    "repo": "design-system",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 20,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1509.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-11",
+   "sample": 1,
+   "seed": 4061615681,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "open",
+    "owner": "acme",
+    "repo": "design-system"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 43,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1406.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-11",
+   "sample": 2,
+   "seed": 1630189796,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "open",
+    "owner": "acme",
+    "repo": "design-system"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 37,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1496.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-12",
+   "sample": 0,
+   "seed": 3928102055,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "open",
+    "owner": "acme",
+    "repo": "docs"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 12,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1425.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-12",
+   "sample": 1,
+   "seed": 2439050475,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "open",
+    "repo": "docs",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 41,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1127.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-li-12",
+   "sample": 2,
+   "seed": 682496656,
+   "chosen": "github/list_issues",
+   "arguments": {
+    "state": "open",
+    "repo": "docs",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 22,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1041.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-01",
+   "sample": 0,
+   "seed": 2648137292,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "segfault language:rust"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 55,
+   "n_tools": 59,
+   "prompt_tokens": 7338,
+   "latency_ms": 1283.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-01",
+   "sample": 1,
+   "seed": 657833984,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "segfault language:rust"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 20,
+   "n_tools": 59,
+   "prompt_tokens": 7338,
+   "latency_ms": 1321.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-01",
+   "sample": 2,
+   "seed": 802751391,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "segfault language:rust"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 24,
+   "n_tools": 59,
+   "prompt_tokens": 7338,
+   "latency_ms": 56346.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-02",
+   "sample": 0,
+   "seed": 3189859839,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "pydantic v2 migration state:open type:issue"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 2,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1675.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-02",
+   "sample": 1,
+   "seed": 510641229,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "pydantic v2 migration state:open type:issue"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 26,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 57557.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-02",
+   "sample": 2,
+   "seed": 1283296989,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "pydantic v2 migration state:open"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 50,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 57721.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-03",
+   "sample": 0,
+   "seed": 3665820462,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "CVE-2024-3094"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 16,
+   "n_tools": 59,
+   "prompt_tokens": 7344,
+   "latency_ms": 54137.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-03",
+   "sample": 1,
+   "seed": 3857883370,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "CVE-2024-3094"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 12,
+   "n_tools": 59,
+   "prompt_tokens": 7344,
+   "latency_ms": 1405.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-03",
+   "sample": 2,
+   "seed": 789871791,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "CVE-2024-3094"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 9,
+   "n_tools": 59,
+   "prompt_tokens": 7344,
+   "latency_ms": 10724.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-04",
+   "sample": 0,
+   "seed": 374616816,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "author:octocat type:issue"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 21,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 1290.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-04",
+   "sample": 1,
+   "seed": 3271604001,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "author:octocat type:issue"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 41,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 1341.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-04",
+   "sample": 2,
+   "seed": 1720310014,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "author:octocat type:issue"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 23,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 1659.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-05",
+   "sample": 0,
+   "seed": 671088532,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "label:hacktoberfest typescript state:open type:issue"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 43,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1413.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-05",
+   "sample": 1,
+   "seed": 3990543761,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "label:hacktoberfest type:issue state:open typescript"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 44,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1376.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-05",
+   "sample": 2,
+   "seed": 1174440540,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "label:hacktoberfest typescript state:open type:issue"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 22,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1319.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-06",
+   "sample": 0,
+   "seed": 778519151,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "order": "desc",
+    "sort": "reactions",
+    "q": "org:acme timeout"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 35,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1365.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-06",
+   "sample": 1,
+   "seed": 1723308728,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "sort": "reactions",
+    "order": "desc",
+    "q": "org:acme timeout"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 53,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1516.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-06",
+   "sample": 2,
+   "seed": 2708292457,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "sort": "reactions",
+    "q": "org:acme timeout"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 23,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1582.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-07",
+   "sample": 0,
+   "seed": 1648405284,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "ModuleNotFoundError No module named distutils Python 3.12"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 45,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1292.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-07",
+   "sample": 1,
+   "seed": 953661134,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "\"ModuleNotFoundError: No module named distutils\" Python 3.12"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 55,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1285.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-07",
+   "sample": 2,
+   "seed": 2855593825,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "ModuleNotFoundError distutils Python 3.12"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 22,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 53423.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-08",
+   "sample": 0,
+   "seed": 3850710148,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "memory leak repo:acme/worker"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 23,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 53747.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-08",
+   "sample": 1,
+   "seed": 2874834457,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "memory leak repo:acme/worker"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 22,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 53472.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-08",
+   "sample": 2,
+   "seed": 2617312673,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "memory leak repo:acme/worker"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 23,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 1500.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-09",
+   "sample": 0,
+   "seed": 2068551788,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "flaky tests state:open",
+    "sort": "comments"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 54,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 47507.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-09",
+   "sample": 1,
+   "seed": 3640872550,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "flaky tests is:issue is:open",
+    "sort": "comments"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 28,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 853.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-09",
+   "sample": 2,
+   "seed": 370641243,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "sort": "comments",
+    "q": "flaky tests is:issue is:open"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 16,
+   "n_tools": 59,
+   "prompt_tokens": 7339,
+   "latency_ms": 1446.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-10",
+   "sample": 0,
+   "seed": 2997012581,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "is:issue is:open label:security org:acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 5,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 1482.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-10",
+   "sample": 1,
+   "seed": 2967244415,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "is:issue is:open label:security org:acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 23,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 1135.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-10",
+   "sample": 2,
+   "seed": 3189258568,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "is:issue is:open label:security org:acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 49,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 1289.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-11",
+   "sample": 0,
+   "seed": 2599641273,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "docker compose v2 healthcheck"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 20,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 1591.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-11",
+   "sample": 1,
+   "seed": 2907207689,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "docker compose v2 healthcheck"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 44,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 1376.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-11",
+   "sample": 2,
+   "seed": 1866993800,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "docker compose v2 healthcheck"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 23,
+   "n_tools": 59,
+   "prompt_tokens": 7340,
+   "latency_ms": 3035.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-12",
+   "sample": 0,
+   "seed": 86395357,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "assignee:@me deadline"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 5,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1086.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-12",
+   "sample": 1,
+   "seed": 4198532155,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "is:issue is:open assignee:@me deadline"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 32,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1364.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-si-12",
+   "sample": 2,
+   "seed": 487982007,
+   "chosen": "github/search_issues",
+   "arguments": {
+    "q": "assignee:@me deadline type:issue"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 42,
+   "n_tools": 59,
+   "prompt_tokens": 7337,
+   "latency_ms": 1509.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-01",
+   "sample": 0,
+   "seed": 1072925938,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "state": "closed",
+    "repo": "storefront",
+    "issue_number": 42,
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 25,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 1503.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-01",
+   "sample": 1,
+   "seed": 789480749,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "repo": "storefront",
+    "state": "closed",
+    "issue_number": 42,
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 25,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 55601.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-01",
+   "sample": 2,
+   "seed": 2078188273,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "issue_number": 42,
+    "repo": "storefront",
+    "state": "closed",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 44,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 55737.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-02",
+   "sample": 0,
+   "seed": 524809677,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "owner": "octo-org",
+    "issue_number": 118,
+    "title": "Limiter returns wrong status code",
+    "repo": "api-gateway"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 56,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 1196.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-02",
+   "sample": 1,
+   "seed": 1826685718,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "owner": "octo-org",
+    "repo": "api-gateway",
+    "title": "Limiter returns wrong status code",
+    "issue_number": 118
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 49,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 55584.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-02",
+   "sample": 2,
+   "seed": 3523607160,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "repo": "api-gateway",
+    "issue_number": 118,
+    "title": "Limiter returns wrong status code",
+    "owner": "octo-org"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 12,
+   "n_tools": 59,
+   "prompt_tokens": 7346,
+   "latency_ms": 1925.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-03",
+   "sample": 0,
+   "seed": 3667613336,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "labels": [
+     "bug",
+     "priority-high"
+    ],
+    "repo": "worker",
+    "issue_number": 77,
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 56,
+   "n_tools": 59,
+   "prompt_tokens": 7344,
+   "latency_ms": 55087.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-03",
+   "sample": 1,
+   "seed": 1841477739,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "repo": "worker",
+    "owner": "acme",
+    "issue_number": 77,
+    "labels": [
+     "bug",
+     "priority-high"
+    ]
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 14,
+   "n_tools": 59,
+   "prompt_tokens": 7344,
+   "latency_ms": 1125.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-03",
+   "sample": 2,
+   "seed": 1886256015,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "issue_number": 77,
+    "labels": [
+     "bug",
+     "priority-high"
+    ],
+    "owner": "acme",
+    "repo": "worker"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 42,
+   "n_tools": 59,
+   "prompt_tokens": 7344,
+   "latency_ms": 1456.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-04",
+   "sample": 0,
+   "seed": 560983748,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "repo": "notes-app",
+    "issue_number": 9,
+    "owner": "shahlab",
+    "state": "open"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 19,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1313.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-04",
+   "sample": 1,
+   "seed": 1990698240,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "owner": "shahlab",
+    "state": "open",
+    "repo": "notes-app",
+    "issue_number": 9
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 56,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1880.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-04",
+   "sample": 2,
+   "seed": 335615528,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "state": "open",
+    "owner": "shahlab",
+    "repo": "notes-app",
+    "issue_number": 9
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 58,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1142.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-05",
+   "sample": 0,
+   "seed": 3867027166,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "assignees": [
+     "maria-ops"
+    ],
+    "owner": "acme",
+    "issue_number": 230,
+    "repo": "infra"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 38,
+   "n_tools": 59,
+   "prompt_tokens": 7338,
+   "latency_ms": 1144.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-05",
+   "sample": 1,
+   "seed": 2846070243,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "repo": "infra",
+    "assignees": [
+     "maria-ops"
+    ],
+    "owner": "acme",
+    "issue_number": 230
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 47,
+   "n_tools": 59,
+   "prompt_tokens": 7338,
+   "latency_ms": 1197.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-05",
+   "sample": 2,
+   "seed": 4272294971,
+   "chosen": "github/search_users",
+   "arguments": {
+    "q": "maria-ops"
+   },
+   "correct_tool": false,
+   "args_valid": true,
+   "args_match": true,
+   "correct": false,
+   "target_position": 17,
+   "n_tools": 59,
+   "prompt_tokens": 7338,
+   "latency_ms": 1674.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-06",
+   "sample": 0,
+   "seed": 432950171,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "body": "Repro on Android 15: open the app, lock the phone, send a push, two arrive.",
+    "issue_number": 15,
+    "repo": "mobile",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 24,
+   "n_tools": 59,
+   "prompt_tokens": 7361,
+   "latency_ms": 1558.5,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-06",
+   "sample": 1,
+   "seed": 2152036207,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "body": "Repro on Android 15: open the app, lock the phone, send a push, two arrive.",
+    "issue_number": 15,
+    "repo": "mobile",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 3,
+   "n_tools": 59,
+   "prompt_tokens": 7361,
+   "latency_ms": 1274.2,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-06",
+   "sample": 2,
+   "seed": 1636093518,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "repo": "mobile",
+    "owner": "acme",
+    "issue_number": 15,
+    "body": "Repro on Android 15: open the app, lock the phone, send a push, two arrive."
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 31,
+   "n_tools": 59,
+   "prompt_tokens": 7361,
+   "latency_ms": 1532.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-07",
+   "sample": 0,
+   "seed": 3396352215,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "issue_number": 61,
+    "state": "closed",
+    "repo": "billing",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 56,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 920.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-07",
+   "sample": 1,
+   "seed": 2924234644,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "state": "closed",
+    "repo": "billing",
+    "owner": "acme",
+    "issue_number": 61
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 13,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 54959.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-07",
+   "sample": 2,
+   "seed": 571982102,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "owner": "acme",
+    "issue_number": 61,
+    "repo": "billing",
+    "state": "closed"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 49,
+   "n_tools": 59,
+   "prompt_tokens": 7334,
+   "latency_ms": 54969.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-08",
+   "sample": 0,
+   "seed": 3954557770,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "milestone": 3,
+    "owner": "acme",
+    "repo": "docs",
+    "issue_number": 4
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 3,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 1492.0,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-08",
+   "sample": 1,
+   "seed": 134579262,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "milestone": 3,
+    "owner": "acme",
+    "issue_number": 4,
+    "repo": "docs"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 4,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 53921.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-08",
+   "sample": 2,
+   "seed": 2912710809,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "repo": "docs",
+    "milestone": 3,
+    "issue_number": 4,
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 14,
+   "n_tools": 59,
+   "prompt_tokens": 7336,
+   "latency_ms": 1466.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-09",
+   "sample": 0,
+   "seed": 1630839653,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "title": "Focus ring missing on Button",
+    "issue_number": 300,
+    "repo": "design-system",
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 41,
+   "n_tools": 59,
+   "prompt_tokens": 7349,
+   "latency_ms": 50978.9,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-09",
+   "sample": 1,
+   "seed": 1369839104,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "repo": "design-system",
+    "owner": "acme",
+    "title": "Focus ring missing on Button",
+    "issue_number": 300
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 34,
+   "n_tools": 59,
+   "prompt_tokens": 7349,
+   "latency_ms": 1256.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-09",
+   "sample": 2,
+   "seed": 1227946110,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "title": "Focus ring missing on Button",
+    "owner": "acme",
+    "repo": "design-system",
+    "issue_number": 300
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 0,
+   "n_tools": 59,
+   "prompt_tokens": 7349,
+   "latency_ms": 1653.4,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-10",
+   "sample": 0,
+   "seed": 32298237,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "labels": [],
+    "repo": "storefront",
+    "state": "open",
+    "issue_number": 88,
+    "owner": "acme"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 46,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1657.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-10",
+   "sample": 1,
+   "seed": 1184859270,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "repo": "storefront",
+    "owner": "acme",
+    "labels": [],
+    "state": "open",
+    "issue_number": 88
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 48,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1538.8,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-10",
+   "sample": 2,
+   "seed": 2469801837,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "issue_number": 88,
+    "owner": "acme",
+    "labels": [],
+    "repo": "storefront",
+    "state": "open"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 18,
+   "n_tools": 59,
+   "prompt_tokens": 7342,
+   "latency_ms": 1161.6,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-11",
+   "sample": 0,
+   "seed": 1204648729,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "issue_number": 512,
+    "state": "closed",
+    "owner": "tiangolo",
+    "repo": "fastapi"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 35,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1355.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-11",
+   "sample": 1,
+   "seed": 1955810264,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "owner": "tiangolo",
+    "state": "closed",
+    "issue_number": 512,
+    "repo": "fastapi"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 2,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1554.1,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-11",
+   "sample": 2,
+   "seed": 624402510,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "issue_number": 512,
+    "state": "closed",
+    "repo": "fastapi",
+    "owner": "tiangolo"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 2,
+   "n_tools": 59,
+   "prompt_tokens": 7341,
+   "latency_ms": 1557.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-12",
+   "sample": 0,
+   "seed": 892412474,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "labels": [
+     "needs-triage"
+    ],
+    "issue_number": 23,
+    "repo": "httpx",
+    "owner": "encode"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 40,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1049.7,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-12",
+   "sample": 1,
+   "seed": 81027824,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "issue_number": 23,
+    "repo": "httpx",
+    "labels": [
+     "needs-triage"
+    ],
+    "owner": "encode"
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 55,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 2155.3,
+   "cached": true,
+   "error": null
+  },
+  {
+   "task_id": "gh-ui-12",
+   "sample": 2,
+   "seed": 118288472,
+   "chosen": "github/update_issue",
+   "arguments": {
+    "repo": "httpx",
+    "owner": "encode",
+    "labels": [
+     "needs-triage"
+    ],
+    "issue_number": 23
+   },
+   "correct_tool": true,
+   "args_valid": true,
+   "args_match": true,
+   "correct": true,
+   "target_position": 51,
+   "n_tools": 59,
+   "prompt_tokens": 7345,
+   "latency_ms": 1374.1,
+   "cached": true,
+   "error": null
+  }
+ ],
+ "description_tokens": 1582,
+ "meta": {
+  "strategy": "full",
+  "temperature": 0.0,
+  "cache": {
+   "entries": 2267,
+   "hits": 234,
+   "misses": 0
+  },
+  "reused_tasks": []
+ }
+}
